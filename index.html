@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY CHAT - Full Aero Glass (Pantai)</title>
+  <title>MY CHAT - Latar Pantai Lutsinar</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,8 +12,8 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    /* Latar Belakang Gambar Pantai */
     body {
+      background-color: #091e3a;
       background-image: url('7990_2.jpg');
       background-size: cover;
       background-position: center;
@@ -24,479 +24,357 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       color: #ffffff;
     }
 
-    /* Tajuk MY CHAT */
-    .brand-header {
+    .header-title {
       text-align: center;
-      margin-bottom: 18px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      margin-bottom: 16px;
     }
 
-    .brand-title {
-      font-size: 44px;
+    .header-title h1 {
+      font-size: 40px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 2px;
-      color: #ffffff;
-      text-shadow: 0 0 15px rgba(0, 195, 255, 0.9), 0 3px 6px #000000;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 195, 255, 0.85);
     }
 
-    .brand-tagline {
-      font-size: 15px;
-      font-weight: bold;
-      font-style: italic;
-      color: #ffffff;
-      text-shadow: 0 2px 5px #000000;
-    }
-
-    /* Susun Atur Utama */
-    .main-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .layout-grid {
       width: 100%;
-      max-width: 920px;
-      justify-content: center;
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: 1fr 245px;
+      gap: 14px;
       align-items: stretch;
     }
 
-    /* GAYA KACA JERNIH (FULL AERO GLASS TANPA KABUR) */
-    .aero-glass {
-      position: relative;
+    .glass-box {
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.04) 45%,
-        rgba(255, 255, 255, 0.14) 50%,
-        rgba(0, 15, 35, 0.12) 100%
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.04) 48%,
+        rgba(255, 255, 255, 0.12) 100%
       );
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      border-radius: 14px;
-      box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.55),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.4),
-        inset 0 1px 12px rgba(255, 255, 255, 0.4);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       overflow: hidden;
     }
 
-    /* PAPAN LIVE CHAT */
-    .chat-board {
-      flex: 1;
-      min-width: 320px;
+    .chat-panel {
       display: flex;
       flex-direction: column;
+      min-height: 460px;
     }
 
-    /* Header Papan Chat */
-    .chat-header {
+    .chat-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
     }
 
-    .chat-header-title {
-      font-size: 17px;
+    .chat-top-left {
       font-weight: 800;
       font-style: italic;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-shadow: 0 1px 4px #000000, 0 0 8px rgba(0, 0, 0, 0.9);
+      font-size: 16px;
     }
 
-    .status-group {
+    .chat-top-right {
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 13px;
       font-weight: bold;
-      text-shadow: 0 1px 4px #000000;
     }
 
-    .badge-online {
+    .pill-online {
       background: rgba(22, 163, 74, 0.85);
-      padding: 3px 11px;
-      border-radius: 20px;
-      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #dcfce7;
     }
 
-    /* Kawasan Mesej Jernih */
-    .chat-messages {
+    .message-list {
       flex: 1;
-      padding: 15px 18px;
-      max-height: 360px;
+      padding: 14px 16px;
+      max-height: 340px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .chat-row {
+    .msg-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
-      border-radius: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: rgba(0, 0, 0, 0.16);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      transition: background 0.2s;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .chat-row:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    .user-info {
+    .msg-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .avatar {
-      width: 42px;
-      height: 42px;
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #ffffff;
       background: rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      font-size: 17px;
+      font-weight: 800;
       text-shadow: 0 1px 3px #000;
       flex-shrink: 0;
     }
 
-    /* Bayang-bayang teks kuat supaya tulisan tajam di atas latar pantai & langit cerah */
-    .msg-content .username {
+    .msg-name {
       font-weight: 800;
-      font-size: 15px;
-      text-shadow: 0 1px 3px #000000, 0 0 6px #000000;
+      font-size: 14px;
+      color: #ffe600;
+      text-shadow: 0 1px 3px #000, 0 0 7px #000;
     }
 
-    .name-ali { color: #ffe600; }
-    .name-mira { color: #ff85b3; }
-    .name-amir { color: #00ffff; }
-    .name-siti { color: #6eff9a; }
-
-    .msg-content .text {
-      font-size: 15px;
+    .msg-body {
+      font-size: 14px;
       font-weight: 500;
       color: #ffffff;
-      text-shadow: 0 1px 3px #000000, 0 0 7px #000000;
+      text-shadow: 0 1px 3px #000, 0 0 7px #000;
     }
 
-    .timestamp {
+    .msg-time {
       font-size: 12px;
       font-weight: bold;
-      color: #ffffff;
-      text-shadow: 0 1px 4px #000000;
+      text-shadow: 0 1px 4px #000;
     }
 
-    /* Bahagian Taip Mesej */
-    .chat-input-bar {
+    .chat-form {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: linear-gradient(to top, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
     }
 
-    .chat-input-bar input {
+    .chat-form input {
       flex: 1;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.22);
       color: #ffffff;
       font-size: 14px;
       outline: none;
-      text-shadow: 0 1px 2px #000;
     }
 
-    .chat-input-bar input::placeholder {
+    .chat-form input::placeholder {
       color: rgba(255, 255, 255, 0.85);
     }
 
-    .btn-send {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(0, 140, 255, 0.45));
-      color: white;
-      font-size: 16px;
+    .chat-form button {
+      padding: 0 18px;
+      border-radius: 20px;
+      border: 1px solid #ffffff;
+      background: rgba(2, 132, 199, 0.65);
+      color: #ffffff;
+      font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
-    /* PAPAN MY RADIO */
-    .radio-board {
-      width: 240px;
-      padding: 18px 15px;
+    .radio-panel {
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
-      text-shadow: 0 1px 4px #000000, 0 0 6px #000000;
-    }
-
-    .radio-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      text-shadow: 0 1px 4px #000, 0 0 7px #000;
     }
 
     .radio-title {
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
       font-style: italic;
     }
 
-    .badge-live {
+    .pill-live {
       display: inline-block;
-      margin-top: 3px;
+      margin-top: 4px;
       background: rgba(22, 163, 74, 0.85);
       font-size: 11px;
       font-weight: bold;
       padding: 2px 10px;
-      border-radius: 12px;
-      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      border: 1px solid #dcfce7;
     }
 
-    .equalizer {
+    .eq-bars {
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      height: 55px;
-      margin: 15px 0;
+      height: 50px;
+      margin: 14px 0;
     }
 
-    .bar {
-      width: 8px;
+    .eq-bars span {
+      width: 7px;
       border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.4);
-      animation: bounce 0.8s infinite alternate;
+      background: #00f5d4;
+      animation: eqAnim 0.85s infinite alternate;
     }
 
-    .bar:nth-child(1) { height: 25px; background: #ff9e00; animation-delay: 0.1s; }
-    .bar:nth-child(2) { height: 40px; background: #ffdd00; animation-delay: 0.3s; }
-    .bar:nth-child(3) { height: 55px; background: #ffee32; animation-delay: 0.2s; }
-    .bar:nth-child(4) { height: 35px; background: #70e000; animation-delay: 0.4s; }
-    .bar:nth-child(5) { height: 48px; background: #38b000; animation-delay: 0.1s; }
-    .bar:nth-child(6) { height: 30px; background: #00bbf9; animation-delay: 0.5s; }
-    .bar:nth-child(7) { height: 45px; background: #9b5de5; animation-delay: 0.2s; }
-    .bar:nth-child(8) { height: 38px; background: #f15bb5; animation-delay: 0.3s; }
+    .eq-bars span:nth-child(1) { height: 22px; animation-delay: 0.1s; }
+    .eq-bars span:nth-child(2) { height: 38px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 50px; animation-delay: 0.3s; }
+    .eq-bars span:nth-child(4) { height: 30px; animation-delay: 0.15s; }
+    .eq-bars span:nth-child(5) { height: 44px; animation-delay: 0.25s; }
+    .eq-bars span:nth-child(6) { height: 26px; animation-delay: 0.35s; }
 
-    @keyframes bounce {
+    @keyframes eqAnim {
       0% { transform: scaleY(0.4); }
       100% { transform: scaleY(1); }
     }
 
-    .radio-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 10px 0;
-    }
-
-    .ctrl-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.8);
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
+    .radio-btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid #ffffff;
+      background: rgba(2, 132, 199, 0.55);
+      color: #ffffff;
+      font-weight: bold;
       cursor: pointer;
-      text-shadow: 0 1px 3px #000;
     }
 
-    .ctrl-btn.play {
-      width: 48px;
-      height: 48px;
-      font-size: 18px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(0, 140, 255, 0.4));
-    }
-
-    .volume-bar {
+    .radio-vol {
       width: 100%;
       margin: 10px 0;
       accent-color: #ffffff;
     }
 
-    .radio-footer {
+    .radio-note {
       font-size: 12px;
       font-style: italic;
     }
 
-    @media (max-width: 768px) {
-      .radio-board { width: 100%; }
+    @media (max-width: 740px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="brand-header">
-    <div class="brand-title">💬 MY CHAT</div>
-    <div class="brand-tagline">Satu Papan • Semua Bersembang</div>
+  <div class="header-title">
+    <h1>💬 MY CHAT</h1>
   </div>
 
-  <div class="main-wrapper">
-    
-    <!-- Papan Live Chat Full Glass -->
-    <div class="chat-board aero-glass">
-      <div class="chat-header">
-        <div class="chat-header-title">👥 PAPAN LIVE CHAT</div>
-        <div class="status-group">
-          <span class="badge-online">● ONLINE</span>
+  <div class="layout-grid">
+    <section class="glass-box chat-panel">
+      <div class="chat-top">
+        <div class="chat-top-left">👥 PAPAN LIVE CHAT</div>
+        <div class="chat-top-right">
+          <span class="pill-online">● ONLINE</span>
           <span>👤 127</span>
         </div>
       </div>
 
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-row">
-          <div class="user-info">
-            <div class="avatar">A</div>
-            <div class="msg-content">
-              <div class="username name-ali">Ali 👑</div>
-              <div class="text">Hai semua!</div>
+      <div class="message-list" id="messageList">
+        <div class="msg-item">
+          <div class="msg-left">
+            <div class="msg-avatar">A</div>
+            <div>
+              <div class="msg-name">Ali 👑</div>
+              <div class="msg-body">Hai semua!</div>
             </div>
           </div>
-          <div class="timestamp">21:45</div>
+          <div class="msg-time">21:45</div>
         </div>
 
-        <div class="chat-row">
-          <div class="user-info">
-            <div class="avatar">M</div>
-            <div class="msg-content">
-              <div class="username name-mira">Mira 🩷</div>
-              <div class="text">Selamat datang ke MY CHAT.</div>
+        <div class="msg-item">
+          <div class="msg-left">
+            <div class="msg-avatar">M</div>
+            <div>
+              <div class="msg-name" style="color:#ff85b3;">Mira 🩷</div>
+              <div class="msg-body">Selamat datang ke MY CHAT.</div>
             </div>
           </div>
-          <div class="timestamp">21:46</div>
-        </div>
-
-        <div class="chat-row">
-          <div class="user-info">
-            <div class="avatar">A</div>
-            <div class="msg-content">
-              <div class="username name-amir">Amir ⭐</div>
-              <div class="text">Apa khabar semua?</div>
-            </div>
-          </div>
-          <div class="timestamp">21:47</div>
-        </div>
-
-        <div class="chat-row">
-          <div class="user-info">
-            <div class="avatar">S</div>
-            <div class="msg-content">
-              <div class="username name-siti">Siti</div>
-              <div class="text">Jom sembang bersama!</div>
-            </div>
-          </div>
-          <div class="timestamp">21:48</div>
+          <div class="msg-time">21:46</div>
         </div>
       </div>
 
-      <div class="chat-input-bar">
-        <input type="text" id="msgInput" placeholder="Taip mesej anda..." onkeypress="checkEnter(event)">
-        <button class="btn-send" onclick="hantarMesej()">➤</button>
-      </div>
-    </div>
+      <form class="chat-form" onsubmit="tambahMesej(event)">
+        <input type="text" id="inputTeks" placeholder="Taip mesej anda..." required>
+        <button type="submit">Hantar</button>
+      </form>
+    </section>
 
-    <!-- Papan My Radio Full Glass -->
-    <div class="radio-board aero-glass">
-      <div class="radio-header">
-        <span style="font-size: 30px;">📡</span>
-        <div>
-          <div class="radio-title">MY RADIO</div>
-          <span class="badge-live">▶ LIVE</span>
-        </div>
+    <aside class="glass-box radio-panel">
+      <div>
+        <div class="radio-title">📡 MY RADIO</div>
+        <span class="pill-live">▶ LIVE</span>
       </div>
 
-      <div class="equalizer">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+      <div class="eq-bars" id="eqBars">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
 
-      <div style="font-weight: bold; font-size: 15px;">Radio Online</div>
-
-      <div class="radio-controls">
-        <button class="ctrl-btn">⏮</button>
-        <button class="ctrl-btn play" id="playBtn" onclick="toggleRadio()">⏸</button>
-        <button class="ctrl-btn">⏭</button>
-      </div>
-
-      <input type="range" class="volume-bar" min="0" max="100" value="75">
-
-      <div class="radio-footer">Dengar • Santai • Happy</div>
-    </div>
-
+      <button class="radio-btn" id="btnRadio" onclick="kawalanRadio()">⏸ Jeda</button>
+      <input type="range" class="radio-vol" min="0" max="100" value="75">
+      <div class="radio-note">Dengar • Santai • Happy</div>
+    </aside>
   </div>
 
   <script>
-    function hantarMesej() {
-      const input = document.getElementById('msgInput');
-      const chatBox = document.getElementById('chatMessages');
+    function tambahMesej(e) {
+      e.preventDefault();
+      const input = document.getElementById('inputTeks');
+      const list = document.getElementById('messageList');
       const teks = input.value.trim();
+      if (!teks) return;
 
-      if (teks !== '') {
-        const sekarang = new Date();
-        const masa = sekarang.getHours().toString().padStart(2, '0') + ':' +
-                     sekarang.getMinutes().toString().padStart(2, '0');
+      const kini = new Date();
+      const masa = kini.getHours().toString().padStart(2, '0') + ':' +
+                   kini.getMinutes().toString().padStart(2, '0');
 
-        const row = document.createElement('div');
-        row.className = 'chat-row';
-        row.innerHTML = `
-          <div class="user-info">
-            <div class="avatar">A</div>
-            <div class="msg-content">
-              <div class="username name-amir">Anda</div>
-              <div class="text"></div>
-            </div>
+      const item = document.createElement('div');
+      item.className = 'msg-item';
+      item.innerHTML = `
+        <div class="msg-left">
+          <div class="msg-avatar">A</div>
+          <div>
+            <div class="msg-name" style="color:#00ffff;">Anda</div>
+            <div class="msg-body"></div>
           </div>
-          <div class="timestamp">${masa}</div>
-        `;
-        row.querySelector('.text').textContent = teks;
-        chatBox.appendChild(row);
+        </div>
+        <div class="msg-time">${masa}</div>
+      `;
+      item.querySelector('.msg-body').textContent = teks;
+      list.appendChild(item);
 
-        input.value = '';
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }
+      input.value = '';
+      list.scrollTop = list.scrollHeight;
     }
 
-    function checkEnter(e) {
-      if (e.key === 'Enter') {
-        hantarMesej();
-      }
-    }
-
-    let isPlaying = true;
-    function toggleRadio() {
-      const btn = document.getElementById('playBtn');
-      const bars = document.querySelectorAll('.bar');
-      isPlaying = !isPlaying;
-      btn.textContent = isPlaying ? '⏸' : '▶';
-      bars.forEach(bar => {
-        bar.style.animationPlayState = isPlaying ? 'running' : 'paused';
+    let mainRadio = true;
+    function kawalanRadio() {
+      mainRadio = !mainRadio;
+      document.getElementById('btnRadio').textContent = mainRadio ? '⏸ Jeda' : '▶ Main';
+      document.querySelectorAll('#eqBars span').forEach(bar => {
+        bar.style.animationPlayState = mainRadio ? 'running' : 'paused';
       });
     }
   </script>
