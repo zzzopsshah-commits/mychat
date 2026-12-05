@@ -219,7 +219,134 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "MASUKKAN_API_KEY_ANDA",
+      apiKey: "AIzaSyBsnWSPqdETYinU7DrsIjwGEqKaqDSTHTE",
       authDomain: "my-chat-bdd99.firebaseapp.com",
-      databaseURL: "
-  
+      databaseURL: "https://my-chat-bdd99-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "my-chat-bdd99",
+      storageBucket: "my-chat-bdd99.firebasestorage.app",
+      messagingSenderId: "877064858375",
+      appId: "GANTIKAN_DENGAN_APP_ID_PENUH_ANDA"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const messagesRef = ref(db, "messages");
+
+    const messagesEl = document.getElementById("messages");
+    const emptyStateEl = document.getElementById("empty-state");
+    const chatForm = document.getElementById("chat-form");
+    const nameInput = document.getElementById("name-input");
+    const msgInput = document.getElementById("msg-input");
+    const sendBtn = document.getElementById("send-btn");
+    const statusText = document.getElementById("status-text");
+
+    function updateEmptyState() {
+      const hasMessages = messagesEl.querySelectorAll(".msg").length > 0;
+      emptyStateEl.style.display = hasMessages ? "none" : "block";
+    }
+
+    function formatTime(timestamp) {
+      if (!timestamp) return "";
+      const date = new Date(timestamp);
+      return date.toLocaleString("ms-MY", {
+        hour: "2-digit",
+        minute: "2-digit",
+        day: "2-digit",
+        month: "2-digit"
+      });
+    }
+
+    function renderMessage(snapshot) {
+      const data = snapshot.val();
+      if (!data) return;
+
+      const key = snapshot.key;
+      if (document.getElementById(`msg-${key}`)) return;
+
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg";
+      msgDiv.id = `msg-${key}`;
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "msg-body";
+
+      const senderSpan = document.createElement("span");
+      senderSpan.className = "sender";
+      senderSpan.textContent = data.sender || "Tanpa Nama";
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "msg-text";
+      textSpan.textContent = data.text || "";
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "msg-time";
+      timeSpan.textContent = formatTime(data.createdAt);
+
+      bodyDiv.appendChild(senderSpan);
+      bodyDiv.appendChild(timeSpan);
+      bodyDiv.appendChild(textSpan);
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "del-btn";
+      delBtn.type = "button";
+      delBtn.textContent = "Padam";
+      delBtn.addEventListener("click", async () => {
+        delBtn.disabled = true;
+        try {
+          await remove(ref(db, `messages/${key}`));
+          statusText.textContent = "Mesej dipadam";
+        } catch (err) {
+          console.error(err);
+          statusText.textContent = "Ralat padam";
+          delBtn.disabled = false;
+        }
+      });
+
+      msgDiv.appendChild(bodyDiv);
+      msgDiv.appendChild(delBtn);
+      messagesEl.appendChild(msgDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      updateEmptyState();
+    }
+
+    onChildAdded(messagesRef, (snapshot) => {
+      renderMessage(snapshot);
+      statusText.textContent = "Bersambung";
+    });
+
+    onChildRemoved(messagesRef, (snapshot) => {
+      const item = document.getElementById(`msg-${snapshot.key}`);
+      if (item) {
+        item.remove();
+      }
+      updateEmptyState();
+    });
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sender = nameInput.value.trim();
+      const text = msgInput.value.trim();
+      if (!sender || !text) return;
+
+      sendBtn.disabled = true;
+      statusText.textContent = "Menghantar...";
+
+      try {
+        await push(messagesRef, {
+          sender,
+          text,
+          createdAt: Date.now()
+        });
+        msgInput.value = "";
+        msgInput.focus();
+        statusText.textContent = "Terkirim";
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Gagal hantar";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
