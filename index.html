@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY CHAT - Full Aero Glass</title>
+  <title>MY CHAT - Full Aero Glass (Pantai)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,9 +12,9 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
-    /* Latar Belakang Gambar Batik */
+    /* Latar Belakang Gambar Pantai */
     body {
-      background-image: url('7731.png');
+      background-image: url('7990_2.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -66,7 +66,6 @@
     /* GAYA KACA JERNIH (FULL AERO GLASS TANPA KABUR) */
     .aero-glass {
       position: relative;
-      /* Lapisan kaca lutsinar dengan pantulan cahaya menyerong */
       background: linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.22) 0%,
@@ -74,14 +73,13 @@
         rgba(255, 255, 255, 0.14) 50%,
         rgba(0, 15, 35, 0.12) 100%
       );
-      /* Tiada blur supaya gambar belakang nampak jelas 100% seperti kaca tingkap */
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border: 1.5px solid rgba(255, 255, 255, 0.75);
       border-radius: 14px;
       box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 1px rgba(0, 0, 0, 0.45),
+        0 8px 25px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.4),
         inset 0 1px 12px rgba(255, 255, 255, 0.4);
       overflow: hidden;
     }
@@ -147,9 +145,8 @@
       justify-content: space-between;
       padding: 6px 10px;
       border-radius: 8px;
-      /* Lapisan gelap sangat nipis hanya untuk membantu keterbacaan teks */
-      background: rgba(0, 0, 0, 0.18);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
       transition: background 0.2s;
     }
 
@@ -179,7 +176,7 @@
       flex-shrink: 0;
     }
 
-    /* Bayang-bayang teks kuat supaya tulisan jelas di atas latar corak */
+    /* Bayang-bayang teks kuat supaya tulisan tajam di atas latar pantai & langit cerah */
     .msg-content .username {
       font-weight: 800;
       font-size: 15px;
@@ -505,5 +502,4 @@
   </script>
 
 </body>
-  </html>
-  
+</html>
