@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY CHAT - Satu Papan • Semua Bersembang</title>
+  <title>MY CHAT - Full Aero Glass</title>
   <style>
     * {
       box-sizing: border-box;
@@ -29,57 +28,70 @@
       color: #ffffff;
     }
 
-    /* Bahagian Tajuk / Logo MY CHAT */
+    /* Tajuk MY CHAT */
     .brand-header {
       text-align: center;
-      margin-bottom: 20px;
-      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+      margin-bottom: 18px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
     .brand-title {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 2px;
-      background: linear-gradient(to bottom, #ffffff 30%, #4cc9f0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 6px rgba(0, 20, 60, 0.9));
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(0, 195, 255, 0.9), 0 3px 6px #000000;
     }
 
     .brand-tagline {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       font-style: italic;
       color: #ffffff;
-      margin-top: -5px;
-      letter-spacing: 0.5px;
+      text-shadow: 0 2px 5px #000000;
     }
 
-    /* Susun Atur Utama (Papan Chat + Papan Radio) */
+    /* Susun Atur Utama */
     .main-wrapper {
       display: flex;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 16px;
       width: 100%;
       max-width: 920px;
       justify-content: center;
       align-items: stretch;
     }
 
-    /* PAPAN LIVE CHAT (LUTSINAR / TRANSPARENT) */
+    /* GAYA KACA JERNIH (FULL AERO GLASS TANPA KABUR) */
+    .aero-glass {
+      position: relative;
+      /* Lapisan kaca lutsinar dengan pantulan cahaya menyerong */
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(0, 15, 35, 0.12) 100%
+      );
+      /* Tiada blur supaya gambar belakang nampak jelas 100% seperti kaca tingkap */
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.45),
+        inset 0 1px 12px rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+    }
+
+    /* PAPAN LIVE CHAT */
     .chat-board {
       flex: 1;
       min-width: 320px;
-      background: rgba(5, 15, 35, 0.42); /* Tahap lutsinar gelap supaya teks jelas */
-      backdrop-filter: blur(8px); /* Kesan kabur kaca */
-      -webkit-backdrop-filter: blur(8px);
-      border: 2px solid #00b4d8;
-      border-radius: 22px;
-      box-shadow: 0 0 20px rgba(0, 180, 216, 0.5), inset 0 0 15px rgba(0, 180, 216, 0.2);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
 
     /* Header Papan Chat */
@@ -87,61 +99,63 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 20px;
-      background: rgba(0, 40, 85, 0.45);
-      border-bottom: 1px solid rgba(0, 180, 216, 0.4);
+      padding: 12px 18px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .chat-header-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       font-style: italic;
       display: flex;
       align-items: center;
       gap: 8px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+      text-shadow: 0 1px 4px #000000, 0 0 8px rgba(0, 0, 0, 0.9);
     }
 
     .status-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 13px;
       font-weight: bold;
+      text-shadow: 0 1px 4px #000000;
     }
 
     .badge-online {
-      background: #16a34a;
-      padding: 4px 12px;
+      background: rgba(22, 163, 74, 0.85);
+      padding: 3px 11px;
       border-radius: 20px;
-      border: 1px solid #86efac;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 0 8px rgba(22, 163, 74, 0.6);
+      border: 1px solid #bbf7d0;
     }
 
-    /* Senarai Mesej */
+    /* Kawasan Mesej Jernih */
     .chat-messages {
       flex: 1;
-      padding: 15px 20px;
+      padding: 15px 18px;
       max-height: 360px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .chat-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 10px;
+      border-radius: 8px;
+      /* Lapisan gelap sangat nipis hanya untuk membantu keterbacaan teks */
+      background: rgba(0, 0, 0, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.2s;
     }
 
-    .chat-row:last-child {
-      border-bottom: none;
+    .chat-row:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .user-info {
@@ -151,39 +165,44 @@
     }
 
     .avatar {
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 2px solid #00b4d8;
-      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 18px;
+      font-size: 17px;
+      text-shadow: 0 1px 3px #000;
       flex-shrink: 0;
     }
 
+    /* Bayang-bayang teks kuat supaya tulisan jelas di atas latar corak */
     .msg-content .username {
-      font-weight: bold;
+      font-weight: 800;
       font-size: 15px;
-      margin-bottom: 2px;
+      text-shadow: 0 1px 3px #000000, 0 0 6px #000000;
     }
 
-    .name-ali { color: #ffd60a; }
-    .name-mira { color: #ff70a6; }
-    .name-amir { color: #00f5d4; }
-    .name-siti { color: #4ade80; }
+    .name-ali { color: #ffe600; }
+    .name-mira { color: #ff85b3; }
+    .name-amir { color: #00ffff; }
+    .name-siti { color: #6eff9a; }
 
     .msg-content .text {
       font-size: 15px;
-      color: #f8fafc;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      font-weight: 500;
+      color: #ffffff;
+      text-shadow: 0 1px 3px #000000, 0 0 7px #000000;
     }
 
     .timestamp {
       font-size: 12px;
-      color: #cbd5e1;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 1px 4px #000000;
     }
 
     /* Bahagian Taip Mesej */
@@ -192,79 +211,54 @@
       align-items: center;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(0, 25, 60, 0.5);
-      border-top: 1px solid rgba(0, 180, 216, 0.4);
-    }
-
-    .radio-shortcut {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(45deg, #ff007f, #7928ca, #00d4ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .chat-input-bar input {
       flex: 1;
-      padding: 10px 18px;
-      border-radius: 25px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(0, 0, 0, 0.35);
+      padding: 9px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.25);
       color: #ffffff;
       font-size: 14px;
       outline: none;
+      text-shadow: 0 1px 2px #000;
     }
 
     .chat-input-bar input::placeholder {
-      color: #cbd5e1;
-      font-style: italic;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .btn-send {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid #90e0ef;
-      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(0, 140, 255, 0.45));
       color: white;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
-    .btn-send:hover {
-      transform: scale(1.08);
-    }
-
-    /* PAPAN MY RADIO (LUTSINAR / TRANSPARENT) */
+    /* PAPAN MY RADIO */
     .radio-board {
       width: 240px;
-      background: rgba(5, 15, 35, 0.42); /* Lutsinar sepadan dengan papan chat */
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 2px solid #00b4d8;
-      border-radius: 22px;
-      box-shadow: 0 0 20px rgba(0, 180, 216, 0.5);
-      padding: 20px 15px;
+      padding: 18px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       text-align: center;
+      text-shadow: 0 1px 4px #000000, 0 0 6px #000000;
     }
 
     .radio-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .radio-title {
@@ -275,16 +269,15 @@
 
     .badge-live {
       display: inline-block;
-      margin-top: 4px;
-      background: #16a34a;
+      margin-top: 3px;
+      background: rgba(22, 163, 74, 0.85);
       font-size: 11px;
       font-weight: bold;
       padding: 2px 10px;
       border-radius: 12px;
-      border: 1px solid #86efac;
+      border: 1px solid #bbf7d0;
     }
 
-    /* Animasi Equalizer */
     .equalizer {
       display: flex;
       align-items: flex-end;
@@ -296,6 +289,7 @@
     .bar {
       width: 8px;
       border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.4);
       animation: bounce 0.8s infinite alternate;
     }
 
@@ -324,52 +318,47 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid #90e0ef;
-      background: rgba(0, 119, 182, 0.7);
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255, 255, 255, 0.2);
       color: white;
       cursor: pointer;
+      text-shadow: 0 1px 3px #000;
     }
 
     .ctrl-btn.play {
       width: 48px;
       height: 48px;
       font-size: 18px;
-      background: linear-gradient(135deg, #00b4d8, #0077b6);
-      box-shadow: 0 0 12px rgba(0, 180, 216, 0.8);
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(0, 140, 255, 0.4));
     }
 
     .volume-bar {
       width: 100%;
       margin: 10px 0;
-      accent-color: #00b4d8;
+      accent-color: #ffffff;
     }
 
     .radio-footer {
       font-size: 12px;
       font-style: italic;
-      color: #e2e8f0;
     }
 
     @media (max-width: 768px) {
-      .radio-board {
-        width: 100%;
-      }
+      .radio-board { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Tajuk Utama -->
   <div class="brand-header">
     <div class="brand-title">💬 MY CHAT</div>
     <div class="brand-tagline">Satu Papan • Semua Bersembang</div>
   </div>
 
-  <!-- Kotak Utama -->
   <div class="main-wrapper">
     
-    <!-- Papan Live Chat Lutsinar -->
-    <div class="chat-board">
+    <!-- Papan Live Chat Full Glass -->
+    <div class="chat-board aero-glass">
       <div class="chat-header">
         <div class="chat-header-title">👥 PAPAN LIVE CHAT</div>
         <div class="status-group">
@@ -425,16 +414,15 @@
       </div>
 
       <div class="chat-input-bar">
-        <div class="radio-shortcut">📡</div>
         <input type="text" id="msgInput" placeholder="Taip mesej anda..." onkeypress="checkEnter(event)">
         <button class="btn-send" onclick="hantarMesej()">➤</button>
       </div>
     </div>
 
-    <!-- Papan My Radio Lutsinar -->
-    <div class="radio-board">
+    <!-- Papan My Radio Full Glass -->
+    <div class="radio-board aero-glass">
       <div class="radio-header">
-        <span style="font-size: 32px;">📡</span>
+        <span style="font-size: 30px;">📡</span>
         <div>
           <div class="radio-title">MY RADIO</div>
           <span class="badge-live">▶ LIVE</span>
@@ -517,4 +505,5 @@
   </script>
 
 </body>
-</html>
+  </html>
+  
