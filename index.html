@@ -1,352 +1,520 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY CHAT</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CHAT - Satu Papan • Semua Bersembang</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --msg-bg: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --border: #475569;
-    }
-
     * {
       box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       margin: 0;
-      padding: 16px;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Latar Belakang Gambar Batik */
+    body {
+      background-image: url('7731.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      padding: 20px;
+      color: #ffffff;
     }
 
-    .chat-container {
+    /* Bahagian Tajuk / Logo MY CHAT */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand-title {
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
+      background: linear-gradient(to bottom, #ffffff 30%, #4cc9f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 6px rgba(0, 20, 60, 0.9));
+    }
+
+    .brand-tagline {
+      font-size: 16px;
+      font-weight: bold;
+      font-style: italic;
+      color: #ffffff;
+      margin-top: -5px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Susun Atur Utama (Papan Chat + Papan Radio) */
+    .main-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
       width: 100%;
-      max-width: 560px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      max-width: 920px;
+      justify-content: center;
+      align-items: stretch;
     }
 
-    .header {
+    /* PAPAN LIVE CHAT (LUTSINAR / TRANSPARENT) */
+    .chat-board {
+      flex: 1;
+      min-width: 320px;
+      background: rgba(5, 15, 35, 0.42); /* Tahap lutsinar gelap supaya teks jelas */
+      backdrop-filter: blur(8px); /* Kesan kabur kaca */
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid #00b4d8;
+      border-radius: 22px;
+      box-shadow: 0 0 20px rgba(0, 180, 216, 0.5), inset 0 0 15px rgba(0, 180, 216, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header Papan Chat */
+    .chat-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      background: rgba(0, 40, 85, 0.45);
+      border-bottom: 1px solid rgba(0, 180, 216, 0.4);
     }
 
-    .header h2 {
-      margin: 0;
-      font-size: 20px;
-    }
-
-    .status {
-      font-size: 12px;
-      color: #4ade80;
-    }
-
-    #messages {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      height: 360px;
-      overflow-y: auto;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 140px;
-    }
-
-    .msg {
+    .chat-header-title {
+      font-size: 18px;
+      font-weight: 800;
+      font-style: italic;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--msg-bg);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
 
-    .msg-body {
-      flex: 1;
-      word-break: break-word;
-    }
-
-    .sender {
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
       font-weight: bold;
-      color: #93c5fd;
-      margin-right: 6px;
     }
 
-    .msg-text {
-      display: block;
-      margin-top: 4px;
-      line-height: 1.4;
+    .badge-online {
+      background: #16a34a;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #86efac;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.6);
     }
 
-    .msg-time {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 5px;
+    /* Senarai Mesej */
+    .chat-messages {
+      flex: 1;
+      padding: 15px 20px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .del-btn {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
+    .chat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .chat-row:last-child {
+      border-bottom: none;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #00b4d8;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
-    .del-btn:hover {
-      background: var(--danger-hover);
+    .msg-content .username {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 2px;
     }
 
-    #chat-form {
+    .name-ali { color: #ffd60a; }
+    .name-mira { color: #ff70a6; }
+    .name-amir { color: #00f5d4; }
+    .name-siti { color: #4ade80; }
+
+    .msg-content .text {
+      font-size: 15px;
+      color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .timestamp {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Bahagian Taip Mesej */
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(0, 25, 60, 0.5);
+      border-top: 1px solid rgba(0, 180, 216, 0.4);
+    }
+
+    .radio-shortcut {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff007f, #7928ca, #00d4ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 10px 18px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input-bar input::placeholder {
+      color: #cbd5e1;
+      font-style: italic;
+    }
+
+    .btn-send {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid #90e0ef;
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .btn-send:hover {
+      transform: scale(1.08);
+    }
+
+    /* PAPAN MY RADIO (LUTSINAR / TRANSPARENT) */
+    .radio-board {
+      width: 240px;
+      background: rgba(5, 15, 35, 0.42); /* Lutsinar sepadan dengan papan chat */
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid #00b4d8;
+      border-radius: 22px;
+      box-shadow: 0 0 20px rgba(0, 180, 216, 0.5);
+      padding: 20px 15px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .radio-header {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .input-row {
-      display: flex;
-      gap: 8px;
+    .radio-title {
+      font-size: 18px;
+      font-weight: 800;
+      font-style: italic;
     }
 
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
-    }
-
-    button[type="submit"] {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
+    .badge-live {
+      display: inline-block;
+      margin-top: 4px;
+      background: #16a34a;
+      font-size: 11px;
       font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 12px;
+      border: 1px solid #86efac;
+    }
+
+    /* Animasi Equalizer */
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 55px;
+      margin: 15px 0;
+    }
+
+    .bar {
+      width: 8px;
+      border-radius: 3px;
+      animation: bounce 0.8s infinite alternate;
+    }
+
+    .bar:nth-child(1) { height: 25px; background: #ff9e00; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 40px; background: #ffdd00; animation-delay: 0.3s; }
+    .bar:nth-child(3) { height: 55px; background: #ffee32; animation-delay: 0.2s; }
+    .bar:nth-child(4) { height: 35px; background: #70e000; animation-delay: 0.4s; }
+    .bar:nth-child(5) { height: 48px; background: #38b000; animation-delay: 0.1s; }
+    .bar:nth-child(6) { height: 30px; background: #00bbf9; animation-delay: 0.5s; }
+    .bar:nth-child(7) { height: 45px; background: #9b5de5; animation-delay: 0.2s; }
+    .bar:nth-child(8) { height: 38px; background: #f15bb5; animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1); }
+    }
+
+    .radio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #90e0ef;
+      background: rgba(0, 119, 182, 0.7);
+      color: white;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    button[type="submit"]:hover {
-      background: var(--accent-hover);
+    .ctrl-btn.play {
+      width: 48px;
+      height: 48px;
+      font-size: 18px;
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      box-shadow: 0 0 12px rgba(0, 180, 216, 0.8);
     }
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .volume-bar {
+      width: 100%;
+      margin: 10px 0;
+      accent-color: #00b4d8;
+    }
+
+    .radio-footer {
+      font-size: 12px;
+      font-style: italic;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 768px) {
+      .radio-board {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="chat-container">
-    <div class="header">
-      <h2>MY CHAT</h2>
-      <span class="status" id="status-text">Sedia</span>
-    </div>
 
-    <div id="messages">
-      <div class="empty-state" id="empty-state">Belum ada mesej. Mulakan perbualan pertama!</div>
-    </div>
-
-    <form id="chat-form">
-      <input
-        id="name-input"
-        type="text"
-        placeholder="Nama anda"
-        maxlength="40"
-        required
-      />
-      <div class="input-row">
-        <input
-          id="msg-input"
-          type="text"
-          placeholder="Tulis mesej..."
-          maxlength="500"
-          required
-        />
-        <button type="submit" id="send-btn">Hantar</button>
-      </div>
-    </form>
+  <!-- Tajuk Utama -->
+  <div class="brand-header">
+    <div class="brand-title">💬 MY CHAT</div>
+    <div class="brand-tagline">Satu Papan • Semua Bersembang</div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      push,
-      remove,
-      onChildAdded,
-      onChildRemoved
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+  <!-- Kotak Utama -->
+  <div class="main-wrapper">
+    
+    <!-- Papan Live Chat Lutsinar -->
+    <div class="chat-board">
+      <div class="chat-header">
+        <div class="chat-header-title">👥 PAPAN LIVE CHAT</div>
+        <div class="status-group">
+          <span class="badge-online">● ONLINE</span>
+          <span>👤 127</span>
+        </div>
+      </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBsnWSPqdETYinU7DrsIjwGEqKaqDSTHTE",
-      authDomain: "my-chat-bdd99.firebaseapp.com",
-      databaseURL: "https://my-chat-bdd99-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "my-chat-bdd99",
-      storageBucket: "my-chat-bdd99.firebasestorage.app",
-      messagingSenderId: "877064858375",
-      appId: "GANTIKAN_DENGAN_APP_ID_PENUH_ANDA"
-    };
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-row">
+          <div class="user-info">
+            <div class="avatar">A</div>
+            <div class="msg-content">
+              <div class="username name-ali">Ali 👑</div>
+              <div class="text">Hai semua!</div>
+            </div>
+          </div>
+          <div class="timestamp">21:45</div>
+        </div>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const messagesRef = ref(db, "messages");
+        <div class="chat-row">
+          <div class="user-info">
+            <div class="avatar">M</div>
+            <div class="msg-content">
+              <div class="username name-mira">Mira 🩷</div>
+              <div class="text">Selamat datang ke MY CHAT.</div>
+            </div>
+          </div>
+          <div class="timestamp">21:46</div>
+        </div>
 
-    const messagesEl = document.getElementById("messages");
-    const emptyStateEl = document.getElementById("empty-state");
-    const chatForm = document.getElementById("chat-form");
-    const nameInput = document.getElementById("name-input");
-    const msgInput = document.getElementById("msg-input");
-    const sendBtn = document.getElementById("send-btn");
-    const statusText = document.getElementById("status-text");
+        <div class="chat-row">
+          <div class="user-info">
+            <div class="avatar">A</div>
+            <div class="msg-content">
+              <div class="username name-amir">Amir ⭐</div>
+              <div class="text">Apa khabar semua?</div>
+            </div>
+          </div>
+          <div class="timestamp">21:47</div>
+        </div>
 
-    function updateEmptyState() {
-      const hasMessages = messagesEl.querySelectorAll(".msg").length > 0;
-      emptyStateEl.style.display = hasMessages ? "none" : "block";
+        <div class="chat-row">
+          <div class="user-info">
+            <div class="avatar">S</div>
+            <div class="msg-content">
+              <div class="username name-siti">Siti</div>
+              <div class="text">Jom sembang bersama!</div>
+            </div>
+          </div>
+          <div class="timestamp">21:48</div>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <div class="radio-shortcut">📡</div>
+        <input type="text" id="msgInput" placeholder="Taip mesej anda..." onkeypress="checkEnter(event)">
+        <button class="btn-send" onclick="hantarMesej()">➤</button>
+      </div>
+    </div>
+
+    <!-- Papan My Radio Lutsinar -->
+    <div class="radio-board">
+      <div class="radio-header">
+        <span style="font-size: 32px;">📡</span>
+        <div>
+          <div class="radio-title">MY RADIO</div>
+          <span class="badge-live">▶ LIVE</span>
+        </div>
+      </div>
+
+      <div class="equalizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div style="font-weight: bold; font-size: 15px;">Radio Online</div>
+
+      <div class="radio-controls">
+        <button class="ctrl-btn">⏮</button>
+        <button class="ctrl-btn play" id="playBtn" onclick="toggleRadio()">⏸</button>
+        <button class="ctrl-btn">⏭</button>
+      </div>
+
+      <input type="range" class="volume-bar" min="0" max="100" value="75">
+
+      <div class="radio-footer">Dengar • Santai • Happy</div>
+    </div>
+
+  </div>
+
+  <script>
+    function hantarMesej() {
+      const input = document.getElementById('msgInput');
+      const chatBox = document.getElementById('chatMessages');
+      const teks = input.value.trim();
+
+      if (teks !== '') {
+        const sekarang = new Date();
+        const masa = sekarang.getHours().toString().padStart(2, '0') + ':' +
+                     sekarang.getMinutes().toString().padStart(2, '0');
+
+        const row = document.createElement('div');
+        row.className = 'chat-row';
+        row.innerHTML = `
+          <div class="user-info">
+            <div class="avatar">A</div>
+            <div class="msg-content">
+              <div class="username name-amir">Anda</div>
+              <div class="text"></div>
+            </div>
+          </div>
+          <div class="timestamp">${masa}</div>
+        `;
+        row.querySelector('.text').textContent = teks;
+        chatBox.appendChild(row);
+
+        input.value = '';
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
     }
 
-    function formatTime(timestamp) {
-      if (!timestamp) return "";
-      const date = new Date(timestamp);
-      return date.toLocaleString("ms-MY", {
-        hour: "2-digit",
-        minute: "2-digit",
-        day: "2-digit",
-        month: "2-digit"
+    function checkEnter(e) {
+      if (e.key === 'Enter') {
+        hantarMesej();
+      }
+    }
+
+    let isPlaying = true;
+    function toggleRadio() {
+      const btn = document.getElementById('playBtn');
+      const bars = document.querySelectorAll('.bar');
+      isPlaying = !isPlaying;
+      btn.textContent = isPlaying ? '⏸' : '▶';
+      bars.forEach(bar => {
+        bar.style.animationPlayState = isPlaying ? 'running' : 'paused';
       });
     }
-
-    function renderMessage(snapshot) {
-      const data = snapshot.val();
-      if (!data) return;
-
-      const key = snapshot.key;
-      if (document.getElementById(`msg-${key}`)) return;
-
-      const msgDiv = document.createElement("div");
-      msgDiv.className = "msg";
-      msgDiv.id = `msg-${key}`;
-
-      const bodyDiv = document.createElement("div");
-      bodyDiv.className = "msg-body";
-
-      const senderSpan = document.createElement("span");
-      senderSpan.className = "sender";
-      senderSpan.textContent = data.sender || "Tanpa Nama";
-
-      const textSpan = document.createElement("span");
-      textSpan.className = "msg-text";
-      textSpan.textContent = data.text || "";
-
-      const timeSpan = document.createElement("span");
-      timeSpan.className = "msg-time";
-      timeSpan.textContent = formatTime(data.createdAt);
-
-      bodyDiv.appendChild(senderSpan);
-      bodyDiv.appendChild(timeSpan);
-      bodyDiv.appendChild(textSpan);
-
-      const delBtn = document.createElement("button");
-      delBtn.className = "del-btn";
-      delBtn.type = "button";
-      delBtn.textContent = "Padam";
-      delBtn.addEventListener("click", async () => {
-        delBtn.disabled = true;
-        try {
-          await remove(ref(db, `messages/${key}`));
-          statusText.textContent = "Mesej dipadam";
-        } catch (err) {
-          console.error(err);
-          statusText.textContent = "Ralat padam";
-          delBtn.disabled = false;
-        }
-      });
-
-      msgDiv.appendChild(bodyDiv);
-      msgDiv.appendChild(delBtn);
-      messagesEl.appendChild(msgDiv);
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      updateEmptyState();
-    }
-
-    onChildAdded(messagesRef, (snapshot) => {
-      renderMessage(snapshot);
-      statusText.textContent = "Bersambung";
-    });
-
-    onChildRemoved(messagesRef, (snapshot) => {
-      const item = document.getElementById(`msg-${snapshot.key}`);
-      if (item) {
-        item.remove();
-      }
-      updateEmptyState();
-    });
-
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const sender = nameInput.value.trim();
-      const text = msgInput.value.trim();
-      if (!sender || !text) return;
-
-      sendBtn.disabled = true;
-      statusText.textContent = "Menghantar...";
-
-      try {
-        await push(messagesRef, {
-          sender,
-          text,
-          createdAt: Date.now()
-        });
-        msgInput.value = "";
-        msgInput.focus();
-        statusText.textContent = "Terkirim";
-      } catch (err) {
-        console.error(err);
-        statusText.textContent = "Gagal hantar";
-      } finally {
-        sendBtn.disabled = false;
-      }
-    });
   </script>
+
 </body>
 </html>
