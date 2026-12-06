@@ -1,1 +1,639 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyChat</title>
 
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #071426;
+}
+
+.login-screen,
+#homeScreen {
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, #2875a8, transparent 40%),
+    radial-gradient(circle at 80% 80%, #613d91, transparent 40%),
+    linear-gradient(135deg, #071426, #142b46);
+}
+
+.login-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glass-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.glass-panel h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.glass-panel p {
+  color: #d9eaff;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #e0eaff;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.35),
+    rgba(80,160,220,0.2)
+  );
+  box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background: rgba(100,180,255,0.4);
+}
+
+.forgot {
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+#homeScreen {
+  text-align: center;
+  color: white;
+}
+
+#homeScreen h1 {
+  font-size: 32px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+#homeScreen p {
+  color: #d9eaff;
+}
+
+.main-menu {
+  width: 100%;
+  max-width: 420px;
+  margin: 25px auto;
+}
+
+#profileScreen {
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 25px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+#profileScreen h2 {
+  margin-bottom: 25px;
+}
+
+.profile-picture {
+  width: 130px;
+  height: 130px;
+  margin: 15px auto;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.8);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#profileScreen p {
+  text-align: left;
+  margin-top: 15px;
+}
+
+#uploadPhoto {
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+<div class="login-screen">
+  <div class="glass-panel">
+    <h1>MyChat</h1>
+    <p>Connect • Share • Chat</p>
+
+    <input id="email" type="email" placeholder="E-mel" required>
+    <input id="password" type="password" placeholder="Kata laluan" required>
+
+    <button class="login-btn" onclick="logMasuk(
+      document.getElementById('email').value,
+      document.getElementById('password').value
+    )">LOG MASUK</button>
+
+    <button class="register-btn" id="registerBtn">DAFTAR AKAUN</button>
+
+    <p class="forgot" onclick="lupaKataLaluan(document.getElementById('email').value)">
+      Lupa kata laluan?
+    </p>
+  </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="homeScreen" style="display:none;">
+
+  <div id="homeMain">
+    <h1>MyChat</h1>
+    <p>Connect • Share • Chat</p>
+
+    <div class="main-menu">
+      <button onclick="
+        document.getElementById('homeMain').style.display='none';
+        document.getElementById('profileScreen').style.display='block';
+        muatProfil();
+      ">👤 PROFIL</button>
+
+      <button onclick="
+        document.getElementById('homeMain').style.display='none';
+        document.getElementById('postScreen').style.display='block';
+        paparPost();
+      ">🖼️ POST</button>
+
+      <button onclick="
+        document.getElementById('homeMain').style.display='none';
+        document.getElementById('friendScreen').style.display='block';
+      ">👥 RAKAN</button>
+
+      <button onclick="alert('Chat MyChat akan dibina selepas Rakan.')">
+        💬 CHAT
+      </button>
+    </div>
+
+    <button onclick="logKeluar()">LOG KELUAR</button>
+  </div>
+
+  <!-- PROFIL -->
+  <div id="profileScreen" style="display:none;">
+    <h2>PROFIL SAYA</h2>
+
+    <div class="profile-picture">
+      <img id="profileImage" src="https://placehold.co/120x120"
+        alt="Gambar profil" width="120" height="120">
+    </div>
+
+    <p>Gambar Profil</p>
+    <input type="file" id="uploadPhoto" accept="image/*">
+
+    <p>Nama</p>
+    <input type="text" id="profileName" placeholder="Nama anda">
+
+    <p>Bio</p>
+    <textarea id="profileBio" placeholder="Tulis sedikit tentang diri anda"></textarea>
+
+    <button onclick="simpanProfil()">SIMPAN PROFIL</button>
+
+    <button onclick="
+      document.getElementById('profileScreen').style.display='none';
+      document.getElementById('homeMain').style.display='block';
+    ">KEMBALI</button>
+  </div>
+
+  <!-- POST -->
+  <div id="postScreen" style="display:none;">
+    <h2>POST MYCHAT</h2>
+
+    <textarea id="postText" placeholder="Apa yang anda fikirkan?"></textarea>
+
+    <p>Pilih gambar</p>
+    <input type="file" id="postImage" accept="image/*">
+
+    <button onclick="kongsiPost()">KONGSI POST</button>
+
+    <h3>HANTARAN TERKINI</h3>
+    <div id="postList"></div>
+
+    <button onclick="
+      document.getElementById('postScreen').style.display='none';
+      document.getElementById('homeMain').style.display='block';
+    ">KEMBALI</button>
+  </div>
+
+  <!-- RAKAN -->
+  <div id="friendScreen" style="display:none;">
+    <h2>RAKAN MYCHAT</h2>
+
+    <p>Cari rakan menggunakan e-mel</p>
+    <input type="email" id="friendEmail" placeholder="Masukkan e-mel rakan">
+
+    <button onclick="cariRakan()">🔍 CARI RAKAN</button>
+
+    <div id="friendResult"></div>
+
+    <h3>SENARAI RAKAN SAYA</h3>
+    <div id="friendList"></div>
+
+    <button onclick="
+      document.getElementById('friendScreen').style.display='none';
+      document.getElementById('homeMain').style.display='block';
+    ">KEMBALI</button>
+  </div>
+
+</div>
+
+<script>
+// FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyBsnWSPqdETYinU7DrsIjwGEqKaqDSTHTE",
+  authDomain: "my-chat-bdd99.firebaseapp.com",
+  databaseURL: "https://my-chat-bdd99-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "my-chat-bdd99",
+  storageBucket: "my-chat-bdd99.firebasestorage.app",
+  messagingSenderId: "877064858375",
+  appId: "1:877064858375:web:64ebaaf33d51cdb87bf3a2"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+
+function kunciProfil() {
+  return "mychatProfil_" + auth.currentUser.uid;
+}
+
+function kunciPost() {
+  return "mychatPost_" + auth.currentUser.uid;
+}
+
+function kunciRakan() {
+  return "mychatRakan_" + auth.currentUser.uid;
+}
+
+// DAFTAR AKAUN
+function daftarAkaun(email, password) {
+  email = email.trim().toLowerCase();
+
+  if (!email || !password) {
+    alert("Sila isi e-mel dan kata laluan.");
+    return;
+  }
+
+  auth.createUserWithEmailAndPassword(email, password)
+    .then(result => {
+      simpanDirektoriPengguna(result.user);
+      alert("Akaun MyChat berjaya didaftarkan!");
+    })
+    .catch(error => alert(error.message));
+}
+
+document.getElementById("registerBtn").onclick = function() {
+  daftarAkaun(
+    document.getElementById("email").value,
+    document.getElementById("password").value
+  );
+};
+
+// DIREKTORI PENGGUNA DEMO
+function simpanDirektoriPengguna(user) {
+  let pengguna = JSON.parse(localStorage.getItem("mychatPengguna") || "[]");
+
+  const wujud = pengguna.find(p => p.uid === user.uid);
+
+  if (!wujud) {
+    pengguna.push({
+      uid: user.uid,
+      email: user.email
+    });
+  }
+
+  localStorage.setItem("mychatPengguna", JSON.stringify(pengguna));
+}
+
+// LOG MASUK
+function logMasuk(email, password) {
+  email = email.trim().toLowerCase();
+
+  if (!email || !password) {
+    alert("Sila isi e-mel dan kata laluan.");
+    return;
+  }
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(result => {
+      simpanDirektoriPengguna(result.user);
+
+      document.querySelector(".login-screen").style.display = "none";
+      document.getElementById("homeScreen").style.display = "block";
+      document.getElementById("homeMain").style.display = "block";
+
+      muatProfil();
+      paparPost();
+      paparRakan();
+
+      alert("Selamat datang ke MyChat!");
+    })
+    .catch(error => alert(error.message));
+}
+
+// LUPA KATA LALUAN
+function lupaKataLaluan(email) {
+  email = email.trim();
+
+  if (!email) {
+    alert("Masukkan e-mel dahulu.");
+    return;
+  }
+
+  auth.sendPasswordResetEmail(email)
+    .then(() => alert("Pautan reset dihantar ke e-mel."))
+    .catch(error => alert(error.message));
+}
+
+// PROFIL
+function simpanProfil() {
+  if (!auth.currentUser) return;
+
+  const profil = {
+    nama: document.getElementById("profileName").value.trim(),
+    bio: document.getElementById("profileBio").value.trim(),
+    gambar: document.getElementById("profileImage").src
+  };
+
+  try {
+    localStorage.setItem(kunciProfil(), JSON.stringify(profil));
+    alert("Profil berjaya disimpan!");
+  } catch (error) {
+    alert("Simpanan penuh. Cuba gambar lebih kecil.");
+  }
+}
+
+function muatProfil() {
+  if (!auth.currentUser) return;
+
+  const data = localStorage.getItem(kunciProfil());
+  if (!data) return;
+
+  const profil = JSON.parse(data);
+
+  document.getElementById("profileName").value = profil.nama || "";
+  document.getElementById("profileBio").value = profil.bio || "";
+
+  if (profil.gambar) {
+    document.getElementById("profileImage").src = profil.gambar;
+  }
+}
+
+// GAMBAR PROFIL
+document.getElementById("uploadPhoto").onchange = function(event) {
+  const fail = event.target.files[0];
+  if (!fail) return;
+
+  if (!fail.type.startsWith("image/")) {
+    alert("Sila pilih gambar.");
+    return;
+  }
+
+  if (fail.size > 1024 * 1024) {
+    alert("Pilih gambar bawah 1MB.");
+    return;
+  }
+
+  const pembaca = new FileReader();
+
+  pembaca.onload = function(e) {
+    document.getElementById("profileImage").src = e.target.result;
+  };
+
+  pembaca.readAsDataURL(fail);
+};
+
+// POST
+function kongsiPost() {
+  if (!auth.currentUser) return;
+
+  const teks = document.getElementById("postText").value.trim();
+  const fail = document.getElementById("postImage").files[0];
+
+  if (!teks && !fail) {
+    alert("Tulis sesuatu atau pilih gambar.");
+    return;
+  }
+
+  if (fail && !fail.type.startsWith("image/")) {
+    alert("Sila pilih gambar.");
+    return;
+  }
+
+  if (fail && fail.size > 1024 * 1024) {
+    alert("Pilih gambar bawah 1MB.");
+    return;
+  }
+
+  function simpan(gambar) {
+    const post = {
+      teks: teks,
+      gambar: gambar || "",
+      tarikh: new Date().toLocaleString("ms-MY")
+    };
+
+    try {
+      let senarai = JSON.parse(localStorage.getItem(kunciPost()) || "[]");
+
+      senarai.unshift(post);
+      localStorage.setItem(kunciPost(), JSON.stringify(senarai));
+
+      document.getElementById("postText").value = "";
+      document.getElementById("postImage").value = "";
+
+      paparPost();
+      alert("Post berjaya dikongsi!");
+    } catch (error) {
+      alert("Simpanan penuh. Cuba gambar lebih kecil.");
+    }
+  }
+
+  if (fail) {
+    const pembaca = new FileReader();
+    pembaca.onload = e => simpan(e.target.result);
+    pembaca.readAsDataURL(fail);
+  } else {
+    simpan("");
+  }
+}
+
+function paparPost() {
+  if (!auth.currentUser) return;
+
+  const senarai = JSON.parse(localStorage.getItem(kunciPost()) || "[]");
+  const ruang = document.getElementById("postList");
+  ruang.innerHTML = "";
+
+  senarai.forEach(post => {
+    const kad = document.createElement("div");
+    kad.style.cssText =
+      "background:rgba(255,255,255,.15);padding:15px;margin:15px 0;border-radius:15px;text-align:left;";
+
+    const teks = document.createElement("p");
+    teks.textContent = post.teks;
+    kad.appendChild(teks);
+
+    if (post.gambar) {
+      const gambar = document.createElement("img");
+      gambar.src = post.gambar;
+      gambar.style.cssText = "width:100%;border-radius:12px;";
+      kad.appendChild(gambar);
+    }
+
+    const tarikh = document.createElement("small");
+    tarikh.textContent = post.tarikh;
+    kad.appendChild(tarikh);
+
+    ruang.appendChild(kad);
+  });
+}
+
+// RAKAN - DEMO LOCAL
+function cariRakan() {
+  if (!auth.currentUser) return;
+
+  const email = document.getElementById("friendEmail")
+    .value.trim().toLowerCase();
+
+  const hasil = document.getElementById("friendResult");
+  hasil.innerHTML = "";
+
+  if (!email) {
+    alert("Masukkan e-mel rakan.");
+    return;
+  }
+
+  if (email === auth.currentUser.email.toLowerCase()) {
+    alert("Itu e-mel akaun anda sendiri.");
+    return;
+  }
+
+  const pengguna = JSON.parse(localStorage.getItem("mychatPengguna") || "[]");
+  const jumpa = pengguna.find(p => p.email === email);
+
+  if (!jumpa) {
+    hasil.textContent = "Pengguna tidak dijumpai dalam direktori demo ini.";
+    return;
+  }
+
+  const butang = document.createElement("button");
+  butang.textContent = "TAMBAH RAKAN";
+  butang.onclick = function() {
+    tambahRakan(jumpa);
+  };
+
+  hasil.textContent = "Pengguna dijumpai: " + jumpa.email;
+  hasil.appendChild(butang);
+}
+
+function tambahRakan(pengguna) {
+  let senarai = JSON.parse(localStorage.getItem(kunciRakan()) || "[]");
+
+  if (senarai.some(r => r.uid === pengguna.uid)) {
+    alert("Pengguna ini sudah menjadi rakan.");
+    return;
+  }
+
+  senarai.push(pengguna);
+  localStorage.setItem(kunciRakan(), JSON.stringify(senarai));
+
+  paparRakan();
+  alert("Rakan berjaya ditambah!");
+}
+
+function paparRakan() {
+  if (!auth.currentUser) return;
+
+  const senarai = JSON.parse(localStorage.getItem(kunciRakan()) || "[]");
+  const ruang = document.getElementById("friendList");
+  ruang.innerHTML = "";
+
+  if (senarai.length === 0) {
+    ruang.textContent = "Belum ada rakan.";
+    return;
+  }
+
+  senarai.forEach(rakan => {
+    const item = document.createElement("p");
+    item.textContent = "👤 " + rakan.email;
+    ruang.appendChild(item);
+  });
+}
+
+// LOG KELUAR
+function logKeluar() {
+  auth.signOut()
+    .then(() => {
+      document.getElementById("homeScreen").style.display = "none";
+      document.querySelector(".login-screen").style.display = "flex";
+      alert("Anda telah log keluar.");
+    })
+    .catch(error => alert(error.message));
+}
+</script>
+
+</body>
+</html>
