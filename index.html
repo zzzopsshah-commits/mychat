@@ -2,638 +2,310 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MyChat</title>
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
+<meta name="claude:search" content="Laman rangkaian sosial MyChat dengan reka bentuk kaca lut sinar (glassmorphism). Ada menu sisi, suapan hantaran, pengguna popular dan trend hari ini, serta bar navigasi bawah untuk telefon. Seakan Facebook dalam bahasa Melayu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-* {
-  box-sizing: border-box;
+:root{
+  --text:#0b1f4a; --text2:#27407a; --glass:rgba(255,255,255,.12); --glass2:rgba(255,255,255,.5); --ov:transparent; --ts:0 1px 2px rgba(255,255,255,.7);
+  --edge:rgba(255,255,255,.75); --accent:#2f5bff; --accent2:#7b3cff; --shadow:rgba(20,50,140,.28);
+  --bg1:#6fb4ff; --bg2:#2b6fd6; --bg3:#0f3d8a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: #071426;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --text:#f2f6ff; --text2:#bfd0ff; --glass:rgba(20,40,110,.16); --glass2:rgba(30,50,120,.55); --ov:rgba(5,15,50,.5); --ts:0 1px 3px rgba(0,0,0,.65);
+    --edge:rgba(160,190,255,.45); --shadow:rgba(0,0,0,.45);
+    --bg1:#1d3f8f; --bg2:#10265e; --bg3:#071538;
+  }
 }
-
-.login-screen,
-#homeScreen {
-  min-height: 100vh;
-  width: 100%;
-  padding: 20px;
-  background:
-    radial-gradient(circle at 20% 20%, #2875a8, transparent 40%),
-    radial-gradient(circle at 80% 80%, #613d91, transparent 40%),
-    linear-gradient(135deg, #071426, #142b46);
+:root[data-theme="dark"]{--text:#f2f6ff;--text2:#bfd0ff;--glass:rgba(20,40,110,.16);--glass2:rgba(30,50,120,.55);--ov:rgba(5,15,50,.5);--ts:0 1px 3px rgba(0,0,0,.65);--edge:rgba(160,190,255,.45);--shadow:rgba(0,0,0,.45);--bg1:#1d3f8f;--bg2:#10265e;--bg3:#071538}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);min-height:100vh;
+  background:linear-gradient(var(--ov),var(--ov)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1600' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='%231f6fe0'/><stop offset='.55' stop-color='%23a5d2ff'/></linearGradient><linearGradient id='l' x2='0' y2='1'><stop offset='0' stop-color='%2377b8ee'/><stop offset='1' stop-color='%233a80cc'/></linearGradient></defs><rect width='1200' height='1600' fill='url(%23s)'/><g fill='%23fff' opacity='.9'><ellipse cx='250' cy='200' rx='180' ry='45'/><ellipse cx='380' cy='170' rx='120' ry='45'/><ellipse cx='900' cy='330' rx='220' ry='50'/><ellipse cx='780' cy='300' rx='120' ry='45'/><ellipse cx='200' cy='520' rx='200' ry='40'/></g><path d='M0 820L180 640L330 760L560 560L800 780L980 620L1200 800V900H0Z' fill='%236f95a0'/><path d='M0 880L220 740L420 850L650 700L900 860L1200 740V950H0Z' fill='%234a8266'/><rect y='900' width='1200' height='700' fill='url(%23l)'/><g fill='%23fff' opacity='.35'><ellipse cx='600' cy='1250' rx='400' ry='6'/><ellipse cx='300' cy='1400' rx='300' ry='5'/><ellipse cx='900' cy='1480' rx='260' ry='5'/></g><path d='M0 1500Q200 1420 400 1500T800 1500T1200 1480V1600H0Z' fill='%23327a3e'/></svg>") center/cover no-repeat,linear-gradient(180deg,var(--bg1),var(--bg3));
+  background-attachment:fixed;padding:14px 14px 96px}
+.glass{background:var(--glass);border:1.5px solid var(--edge);border-radius:22px;
+  text-shadow:var(--ts);position:relative;isolation:isolate;
+  box-shadow:0 10px 30px var(--shadow),0 0 18px rgba(120,185,255,.35),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 24px rgba(120,185,255,.5),inset 3px 3px 6px rgba(255,255,255,.75),inset -3px -3px 8px rgba(70,130,255,.45)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.16) 18%,rgba(255,255,255,0) 38%),linear-gradient(300deg,rgba(110,170,255,.32) 0%,rgba(110,170,255,0) 30%),linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,0) 14%)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:16px;
+  grid-template-columns:230px minmax(0,1fr) 250px;grid-template-areas:"top top top" "left main right"}
+header{grid-area:top;display:flex;align-items:center;gap:16px;padding:10px 22px}
+.logo{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font:italic 800 38px Georgia,serif;color:#fff;
+  background:radial-gradient(circle at 30% 25%,#7aa2ff,#2a3bd8 55%,#1a1f8a);box-shadow:0 0 0 3px rgba(255,255,255,.7),0 4px 14px var(--shadow)}
+.brand h1{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.5px}
+.brand p{font-size:15px;font-weight:600;color:var(--text2)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--glass2);border:1.5px solid var(--edge);border-radius:30px;padding:0 18px;height:48px;width:min(300px,34%)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:15px;color:var(--text)}
+.search input::placeholder{color:var(--text2)}
+.icon-btn{position:relative;background:none;border:0;font-size:28px;cursor:pointer;color:var(--text);padding:6px}
+.badge{position:absolute;top:0;right:0;background:#e5252a;color:#fff;font-size:12px;font-weight:700;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+aside.left{grid-area:left;display:flex;flex-direction:column;gap:16px}
+nav.side{padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+nav.side a{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;color:var(--text);text-decoration:none;font-weight:600;font-size:17px}
+nav.side a span.i{font-size:24px;width:30px;text-align:center}
+nav.side a.on{background:linear-gradient(180deg,#4a8bff,#2a5be0);color:#fff;box-shadow:0 0 14px rgba(70,130,255,.7)}
+nav.side a:hover:not(.on){background:var(--glass2)}
+nav.side .b{margin-left:auto;background:#e5252a;color:#fff;font-size:12px;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.logout{margin-top:8px;border:1.5px solid var(--edge);background:var(--glass2);border-radius:12px;padding:10px;font-weight:600;color:var(--text);cursor:pointer;font-size:16px}
+.premium{padding:18px 14px;text-align:center}
+.premium .gem{font-size:56px}
+.premium h3{color:#ffd34d;font-size:19px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.premium p{font-size:14px;margin:6px 0 12px;font-weight:500}
+.btn{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff;border:0;border-radius:20px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+main{grid-area:main;display:flex;flex-direction:column;gap:16px;min-width:0}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 0 0 2px #4a8bff,0 3px 10px var(--shadow);background:linear-gradient(135deg,#ffd9a8,#ff9fb6)}
+.avatar.sm{width:44px;height:44px;font-size:22px;border-width:2px}
+.composer{padding:14px 18px 0}
+.composer .row{display:flex;align-items:center;gap:16px}
+.composer h2{font-size:21px}
+.composer p{color:var(--text2);margin-top:4px}
+.smile{margin-left:auto;font-size:26px;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--edge);background:var(--glass2);display:grid;place-items:center;flex:none}
+.actions{display:flex;margin-top:12px;border-top:1px solid var(--edge)}
+.actions button,.react button{flex:1;background:none;border:0;padding:12px 4px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;border-radius:10px}
+.actions button+button,.react button+button{border-left:1px solid var(--edge);border-radius:0}
+.actions button:hover,.react button:hover{background:var(--glass2)}
+.post{padding:16px 18px 0;overflow:hidden}
+.post header{all:unset;display:flex;gap:12px;align-items:center}
+.post .who{font-weight:700;font-size:19px}
+.post .when{color:var(--text2);font-size:15px}
+.post .more{margin-left:auto;font-size:22px;letter-spacing:2px;align-self:flex-start}
+.post .msg{margin:12px 0;font-size:18px;line-height:1.4}
+.scene{border-radius:14px;height:270px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#8fc7ff 0%,#d9ecff 38%,#5b8fb5 39%,#3f7fb8 60%,#2e6aa3 100%)}
+.scene .mtn{position:absolute;left:0;right:0;top:34%;height:22%;background:linear-gradient(180deg,#3e6a63,#2d5148);clip-path:polygon(0 100%,18% 30%,36% 70%,55% 10%,75% 60%,100% 25%,100% 100%)}
+.scene .house{position:absolute;left:12%;top:50%;width:34%;height:20%;background:linear-gradient(180deg,#8a5a34,#5e3b1f);border-radius:4px}
+.scene .house::before{content:"";position:absolute;left:-6%;right:-6%;top:-45%;height:50%;background:#7a4a28;clip-path:polygon(8% 100%,50% 0,92% 100%)}
+.scene .flowers{position:absolute;left:0;bottom:0;width:30%;height:28%;background:radial-gradient(circle at 30% 40%,#d33db8 0 8px,transparent 9px),radial-gradient(circle at 60% 30%,#e75bd0 0 9px,transparent 10px),radial-gradient(circle at 45% 70%,#c02fa6 0 8px,transparent 9px),#2f7a3a;border-top-right-radius:60%}
+.stats{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:16px}
+.stats .r{margin-left:auto;color:var(--text2);font-weight:500}
+.react{display:flex;border-top:1px solid var(--edge);margin:0 -18px}
+.post.second .scene{height:140px;background:linear-gradient(180deg,#5a6fc0,#f6a96b 70%,#2a3a6a 71%)}
+.skyline{position:absolute;bottom:0;left:50%;display:flex;align-items:flex-end;gap:6px;transform:translateX(-50%)}
+.skyline i{display:block;width:22px;background:linear-gradient(90deg,#cfd6e6,#8a95b0);border-radius:10px 10px 0 0}
+aside.right{grid-area:right;display:flex;flex-direction:column;gap:16px}
+.panel{padding:14px 16px}
+.panel h3{font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--edge);margin-bottom:6px}
+.user{display:flex;align-items:center;gap:10px;padding:8px 0}
+.user .n{font-size:13px;font-weight:700;width:16px;text-align:center;color:var(--text2)}
+.user b{display:block;font-size:17px}
+.user small{color:var(--text2);font-size:14px}
+.trend{padding:8px 0}
+.trend b{color:#1c4fe0;font-size:17px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .trend b{color:#8fb0ff}}
+:root[data-theme="dark"] .trend b{color:#8fb0ff}
+.trend small{display:block;color:var(--text2);font-size:14px}
+.bottom{display:none}
+@media (max-width:1000px){
+  .wrap{grid-template-columns:1fr;grid-template-areas:"top" "main" "right"}
+  aside.left{display:none}
+  .brand h1{font-size:30px}.search{display:none}
+  .bottom{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 8px;align-items:center;justify-content:space-around;z-index:5}
+  .bottom a{display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700;color:var(--text);text-decoration:none;gap:2px}
+  .bottom a span{font-size:26px}
+  .bottom a.on{border-bottom:3px solid var(--accent2)}
+  .plus{width:64px;height:64px;border-radius:50%;border:3px solid #fff;font-size:38px;color:#fff;background:radial-gradient(circle at 30% 25%,#6a8cff,#2a2fe0);margin-top:-34px;cursor:pointer;box-shadow:0 0 18px rgba(80,100,255,.8)}
 }
-
-.login-screen {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.glass-panel {
-  width: 100%;
-  max-width: 420px;
-  padding: 40px 30px;
-  text-align: center;
-  border-radius: 25px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.3);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-
-.glass-panel h1 {
-  font-size: 38px;
-  margin-bottom: 8px;
-}
-
-.glass-panel p {
-  color: #d9eaff;
-}
-
-input,
-textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 12px;
-  background: rgba(255,255,255,0.15);
-  color: white;
-  font-size: 16px;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #e0eaff;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 1px solid rgba(255,255,255,0.5);
-  border-radius: 12px;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,0.35),
-    rgba(80,160,220,0.2)
-  );
-  box-shadow: 0 5px 18px rgba(0,0,0,0.2);
-}
-
-button:hover {
-  background: rgba(100,180,255,0.4);
-}
-
-.forgot {
-  cursor: pointer;
-  margin-top: 18px;
-}
-
-#homeScreen {
-  text-align: center;
-  color: white;
-}
-
-#homeScreen h1 {
-  font-size: 32px;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
-}
-
-#homeScreen p {
-  color: #d9eaff;
-}
-
-.main-menu {
-  width: 100%;
-  max-width: 420px;
-  margin: 25px auto;
-}
-
-#profileScreen {
-  width: 100%;
-  max-width: 420px;
-  margin: 20px auto;
-  padding: 25px;
-  text-align: center;
-  border-radius: 25px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.3);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-
-#profileScreen h2 {
-  margin-bottom: 25px;
-}
-
-.profile-picture {
-  width: 130px;
-  height: 130px;
-  margin: 15px auto;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 3px solid rgba(255,255,255,0.8);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-}
-
-.profile-picture img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-#profileScreen p {
-  text-align: left;
-  margin-top: 15px;
-}
-
-#uploadPhoto {
-  font-size: 13px;
-}
+@media (max-width:560px){body{padding:10px 10px 100px}header{padding:8px 14px}.logo{width:48px;height:48px;font-size:28px}.scene{height:200px}.actions button,.react button{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.btn,.icon-btn,.plus{transition:transform .15s}.btn:active,.plus:active{transform:scale(.95)}}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.cmp{width:100%;margin-top:4px;border:0;background:none;outline:0;font-size:16px;color:var(--text)}.cmp::placeholder{color:var(--text2)}
+.more{background:none;border:0;color:inherit;cursor:pointer}.react button.on{color:var(--accent);background:var(--glass2)}
+.scene.s2{height:140px;background:linear-gradient(180deg,#5a6fc0,#f6a96b 70%,#2a3a6a 71%)}.scene img,.scene video{width:100%;height:100%;object-fit:cover;display:block}
+.pn{padding:18px}.pn h3{font-size:20px;margin-bottom:10px}.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--edge)}.li .grow{flex:1;min-width:0}.li small{color:var(--text2);display:block}
+.btn.alt{background:var(--glass2);color:var(--text);border:1.5px solid var(--edge)}.lnk{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:15px;margin-bottom:6px}
+.unread{background:#e5252a;color:#fff;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}.dot{background:var(--glass2);border-radius:12px;padding:10px 12px;margin:6px 0}.dot.n{border-left:4px solid var(--accent)}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:200px;max-height:48vh;overflow:auto;padding:6px 0}.bub{max-width:78%;padding:9px 14px;border-radius:18px;background:var(--glass2);align-self:flex-start}.bub.me{align-self:flex-end;background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff}
+.send{display:flex;gap:8px;margin-top:10px}.send input,.cin{flex:1;min-width:0;border:1.5px solid var(--edge);background:var(--glass2);border-radius:20px;padding:10px 14px;font-size:15px;color:var(--text);outline:0}
+.cm{padding:8px 0}.cm p{margin:6px 0}.menu{position:absolute;right:18px;top:56px;z-index:4;padding:6px;display:flex;flex-direction:column;min-width:150px}.menu button{background:none;border:0;padding:9px 12px;text-align:left;color:var(--text);cursor:pointer;font-size:15px;border-radius:10px}.menu button:hover{background:var(--glass2)}
+.post{position:relative}.user{cursor:pointer}.user.f small::after{content:" · Diikuti"}.trend{cursor:pointer}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0b1f4a;color:#fff;padding:10px 18px;border-radius:20px;font-weight:600;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}#toast.on{opacity:1}
+summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px solid var(--edge)}.empty{padding:26px;text-align:center;color:var(--text2)}
+@media (max-width:1000px){body.menu-open aside.left{display:flex!important;position:fixed;top:calc(78px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:9;max-height:75vh;overflow:auto}}
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <header class="glass">
+    <div class="logo">M</div>
+    <div class="brand"><h1>MyChat</h1><p>Connect • Share • Chat</p></div>
+    <label class="search">🔍<input type="search" placeholder="Cari di MyChat…" aria-label="Cari di MyChat"></label>
+    <button class="icon-btn" aria-label="Notifikasi">🔔<span class="badge">2</span></button>
+    <button class="icon-btn" aria-label="Menu">☰</button>
+  </header>
 
-<!-- HALAMAN LOGIN -->
-<div class="login-screen">
-  <div class="glass-panel">
-    <h1>MyChat</h1>
-    <p>Connect • Share • Chat</p>
+  <aside class="left">
+    <nav class="glass side">
+      <a href="#" class="on"><span class="i">🏠</span>Home</a>
+      <a href="#"><span class="i">👥</span>Friends</a>
+      <a href="#"><span class="i">💬</span>Chat<span class="b">3</span></a>
+      <a href="#"><span class="i">🔔</span>Notifikasi<span class="b">2</span></a>
+      <a href="#"><span class="i">⭐</span>Premium</a>
+      <a href="#"><span class="i">⚙️</span>Tetapan</a>
+      <a href="#"><span class="i">❓</span>Bantuan</a>
+      <a href="#"><span class="i">📻</span>Radio</a>
+      <button class="logout">⇥ Keluar</button>
+    </nav>
+    <div class="glass premium">
+      <div class="gem">💎</div>
+      <h3>MyChat Premium</h3>
+      <p>Nikmati pengalaman lebih hebat!</p>
+      <button class="btn">Upgrade Sekarang ›</button>
+    </div>
+  </aside>
 
-    <input id="email" type="email" placeholder="E-mel" required>
-    <input id="password" type="password" placeholder="Kata laluan" required>
+  <main>
+    <section class="glass composer">
+      <div class="row">
+        <div class="avatar">😎</div>
+        <div><h2>Apa cerita hari ini?</h2><input id="cmp" class="cmp" placeholder="Kongsi sesuatu dengan kawan..." aria-label="Tulis hantaran"></div>
+        <div class="smile">😊</div>
+      </div>
+      <div class="actions">
+        <button>🖼️ Foto</button><button>🎥 Video</button><button>✏️ Kata-kata</button>
+      </div>
+    </section>
 
-    <button class="login-btn" onclick="logMasuk(
-      document.getElementById('email').value,
-      document.getElementById('password').value
-    )">LOG MASUK</button>
+    <article class="glass post">
+      <header>
+        <div class="avatar sm">🧕</div>
+        <div><div class="who">Siti Nur Aisyah <span style="color:#2f7bff">✔</span></div><div class="when">5 minit lalu • 🌐</div></div>
+        <span class="more">•••</span>
+      </header>
+      <p class="msg">Selamat datang ke MyChat!<br>Tempat kita berkongsi cerita dan berkenalan 😊</p>
+      <div class="scene" role="img" aria-label="Rumah kayu di tepi tasik dan gunung"><div class="mtn"></div><div class="house"></div><div class="flowers"></div></div>
+      <div class="stats">👍❤️ <b>128</b><span class="r">45 Komen · 12 Kongsi ↗</span></div>
+      <div class="react"><button>👍 Suka</button><button>👎 Tak Suka</button><button>💬 Komen</button><button>↗ Kongsi</button></div>
+    </article>
 
-    <button class="register-btn" id="registerBtn">DAFTAR AKAUN</button>
+    <article class="glass post second">
+      <header>
+        <div class="avatar sm">😎</div>
+        <div><div class="who">Shahril Izwan</div><div class="when">10 minit lalu • 🌐</div></div>
+        <span class="more">•••</span>
+      </header>
+      <p class="msg">Jom berkawan di MyChat 👍</p>
+      <div class="scene"><div class="skyline"><i style="height:50px"></i><i style="height:90px"></i><i style="height:95px"></i><i style="height:60px"></i></div></div>
+      <div class="react"><button>👍 Suka</button><button>👎 Tak Suka</button><button>💬 Komen</button><button>↗ Kongsi</button></div>
+    </article>
+  </main>
 
-    <p class="forgot" onclick="lupaKataLaluan(document.getElementById('email').value)">
-      Lupa kata laluan?
-    </p>
-  </div>
+  <aside class="right">
+    <section class="glass panel">
+      <h3>👑 Pengguna Popular</h3>
+      <div class="user"><span class="n">1</span><div class="avatar sm">😎</div><div><b>Azman 🔥</b><small>125K Pengikut</small></div></div>
+      <div class="user"><span class="n">2</span><div class="avatar sm">🧕</div><div><b>Nur Farah 🔥</b><small>98K Pengikut</small></div></div>
+      <div class="user"><span class="n">3</span><div class="avatar sm">🕶️</div><div><b>Zul Hakim</b><small>87K Pengikut</small></div></div>
+      <div class="user"><span class="n">4</span><div class="avatar sm">🧕</div><div><b>Mia_Cantik</b><small>76K Pengikut</small></div></div>
+      <div class="user"><span class="n">5</span><div class="avatar sm">😎</div><div><b>Dinie88</b><small>65K Pengikut</small></div></div>
+    </section>
+    <section class="glass panel">
+      <h3>🔥 Trend Hari Ini</h3>
+      <div class="trend"><b>#MyChat</b><small>12.5K Post</small></div>
+      <div class="trend"><b>#KawanBaru</b><small>8.7K Post</small></div>
+      <div class="trend"><b>#Bahagia</b><small>6.1K Post</small></div>
+      <div class="trend"><b>#Malaysia</b><small>5.4K Post</small></div>
+      <div class="trend"><b>#Friendship</b><small>4.3K Post</small></div>
+    </section>
+  </aside>
 </div>
 
-<!-- HALAMAN UTAMA -->
-<div id="homeScreen" style="display:none;">
-
-  <div id="homeMain">
-    <h1>MyChat</h1>
-    <p>Connect • Share • Chat</p>
-
-    <div class="main-menu">
-      <button onclick="
-        document.getElementById('homeMain').style.display='none';
-        document.getElementById('profileScreen').style.display='block';
-        muatProfil();
-      ">👤 PROFIL</button>
-
-      <button onclick="
-        document.getElementById('homeMain').style.display='none';
-        document.getElementById('postScreen').style.display='block';
-        paparPost();
-      ">🖼️ POST</button>
-
-      <button onclick="
-        document.getElementById('homeMain').style.display='none';
-        document.getElementById('friendScreen').style.display='block';
-      ">👥 RAKAN</button>
-
-      <button onclick="alert('Chat MyChat akan dibina selepas Rakan.')">
-        💬 CHAT
-      </button>
-    </div>
-
-    <button onclick="logKeluar()">LOG KELUAR</button>
-  </div>
-
-  <!-- PROFIL -->
-  <div id="profileScreen" style="display:none;">
-    <h2>PROFIL SAYA</h2>
-
-    <div class="profile-picture">
-      <img id="profileImage" src="https://placehold.co/120x120"
-        alt="Gambar profil" width="120" height="120">
-    </div>
-
-    <p>Gambar Profil</p>
-    <input type="file" id="uploadPhoto" accept="image/*">
-
-    <p>Nama</p>
-    <input type="text" id="profileName" placeholder="Nama anda">
-
-    <p>Bio</p>
-    <textarea id="profileBio" placeholder="Tulis sedikit tentang diri anda"></textarea>
-
-    <button onclick="simpanProfil()">SIMPAN PROFIL</button>
-
-    <button onclick="
-      document.getElementById('profileScreen').style.display='none';
-      document.getElementById('homeMain').style.display='block';
-    ">KEMBALI</button>
-  </div>
-
-  <!-- POST -->
-  <div id="postScreen" style="display:none;">
-    <h2>POST MYCHAT</h2>
-
-    <textarea id="postText" placeholder="Apa yang anda fikirkan?"></textarea>
-
-    <p>Pilih gambar</p>
-    <input type="file" id="postImage" accept="image/*">
-
-    <button onclick="kongsiPost()">KONGSI POST</button>
-
-    <h3>HANTARAN TERKINI</h3>
-    <div id="postList"></div>
-
-    <button onclick="
-      document.getElementById('postScreen').style.display='none';
-      document.getElementById('homeMain').style.display='block';
-    ">KEMBALI</button>
-  </div>
-
-  <!-- RAKAN -->
-  <div id="friendScreen" style="display:none;">
-    <h2>RAKAN MYCHAT</h2>
-
-    <p>Cari rakan menggunakan e-mel</p>
-    <input type="email" id="friendEmail" placeholder="Masukkan e-mel rakan">
-
-    <button onclick="cariRakan()">🔍 CARI RAKAN</button>
-
-    <div id="friendResult"></div>
-
-    <h3>SENARAI RAKAN SAYA</h3>
-    <div id="friendList"></div>
-
-    <button onclick="
-      document.getElementById('friendScreen').style.display='none';
-      document.getElementById('homeMain').style.display='block';
-    ">KEMBALI</button>
-  </div>
-
-</div>
-
+<nav class="glass bottom" aria-label="Navigasi utama">
+  <a href="#" class="on"><span>🏠</span>Home</a>
+  <a href="#"><span>👥</span>Friends</a>
+  <button class="plus" aria-label="Hantaran baharu">+</button>
+  <a href="#"><span>💬</span>Chat</a>
+  <a href="#"><span>👤</span>Profil</a>
+</nav>
+<div id="toast" role="status"></div>
 <script>
-// FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyBsnWSPqdETYinU7DrsIjwGEqKaqDSTHTE",
-  authDomain: "my-chat-bdd99.firebaseapp.com",
-  databaseURL: "https://my-chat-bdd99-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "my-chat-bdd99",
-  storageBucket: "my-chat-bdd99.firebasestorage.app",
-  messagingSenderId: "877064858375",
-  appId: "1:877064858375:web:64ebaaf33d51cdb87bf3a2"
-};
-
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-const auth = firebase.auth();
-
-function kunciProfil() {
-  return "mychatProfil_" + auth.currentUser.uid;
-}
-
-function kunciPost() {
-  return "mychatPost_" + auth.currentUser.uid;
-}
-
-function kunciRakan() {
-  return "mychatRakan_" + auth.currentUser.uid;
-}
-
-// DAFTAR AKAUN
-function daftarAkaun(email, password) {
-  email = email.trim().toLowerCase();
-
-  if (!email || !password) {
-    alert("Sila isi e-mel dan kata laluan.");
-    return;
-  }
-
-  auth.createUserWithEmailAndPassword(email, password)
-    .then(result => {
-      simpanDirektoriPengguna(result.user);
-      alert("Akaun MyChat berjaya didaftarkan!");
-    })
-    .catch(error => alert(error.message));
-}
-
-document.getElementById("registerBtn").onclick = function() {
-  daftarAkaun(
-    document.getElementById("email").value,
-    document.getElementById("password").value
-  );
-};
-
-// DIREKTORI PENGGUNA DEMO
-function simpanDirektoriPengguna(user) {
-  let pengguna = JSON.parse(localStorage.getItem("mychatPengguna") || "[]");
-
-  const wujud = pengguna.find(p => p.uid === user.uid);
-
-  if (!wujud) {
-    pengguna.push({
-      uid: user.uid,
-      email: user.email
-    });
-  }
-
-  localStorage.setItem("mychatPengguna", JSON.stringify(pengguna));
-}
-
-// LOG MASUK
-function logMasuk(email, password) {
-  email = email.trim().toLowerCase();
-
-  if (!email || !password) {
-    alert("Sila isi e-mel dan kata laluan.");
-    return;
-  }
-
-  auth.signInWithEmailAndPassword(email, password)
-    .then(result => {
-      simpanDirektoriPengguna(result.user);
-
-      document.querySelector(".login-screen").style.display = "none";
-      document.getElementById("homeScreen").style.display = "block";
-      document.getElementById("homeMain").style.display = "block";
-
-      muatProfil();
-      paparPost();
-      paparRakan();
-
-      alert("Selamat datang ke MyChat!");
-    })
-    .catch(error => alert(error.message));
-}
-
-// LUPA KATA LALUAN
-function lupaKataLaluan(email) {
-  email = email.trim();
-
-  if (!email) {
-    alert("Masukkan e-mel dahulu.");
-    return;
-  }
-
-  auth.sendPasswordResetEmail(email)
-    .then(() => alert("Pautan reset dihantar ke e-mel."))
-    .catch(error => alert(error.message));
-}
-
-// PROFIL
-function simpanProfil() {
-  if (!auth.currentUser) return;
-
-  const profil = {
-    nama: document.getElementById("profileName").value.trim(),
-    bio: document.getElementById("profileBio").value.trim(),
-    gambar: document.getElementById("profileImage").src
-  };
-
-  try {
-    localStorage.setItem(kunciProfil(), JSON.stringify(profil));
-    alert("Profil berjaya disimpan!");
-  } catch (error) {
-    alert("Simpanan penuh. Cuba gambar lebih kecil.");
-  }
-}
-
-function muatProfil() {
-  if (!auth.currentUser) return;
-
-  const data = localStorage.getItem(kunciProfil());
-  if (!data) return;
-
-  const profil = JSON.parse(data);
-
-  document.getElementById("profileName").value = profil.nama || "";
-  document.getElementById("profileBio").value = profil.bio || "";
-
-  if (profil.gambar) {
-    document.getElementById("profileImage").src = profil.gambar;
-  }
-}
-
-// GAMBAR PROFIL
-document.getElementById("uploadPhoto").onchange = function(event) {
-  const fail = event.target.files[0];
-  if (!fail) return;
-
-  if (!fail.type.startsWith("image/")) {
-    alert("Sila pilih gambar.");
-    return;
-  }
-
-  if (fail.size > 1024 * 1024) {
-    alert("Pilih gambar bawah 1MB.");
-    return;
-  }
-
-  const pembaca = new FileReader();
-
-  pembaca.onload = function(e) {
-    document.getElementById("profileImage").src = e.target.result;
-  };
-
-  pembaca.readAsDataURL(fail);
-};
-
-// POST
-function kongsiPost() {
-  if (!auth.currentUser) return;
-
-  const teks = document.getElementById("postText").value.trim();
-  const fail = document.getElementById("postImage").files[0];
-
-  if (!teks && !fail) {
-    alert("Tulis sesuatu atau pilih gambar.");
-    return;
-  }
-
-  if (fail && !fail.type.startsWith("image/")) {
-    alert("Sila pilih gambar.");
-    return;
-  }
-
-  if (fail && fail.size > 1024 * 1024) {
-    alert("Pilih gambar bawah 1MB.");
-    return;
-  }
-
-  function simpan(gambar) {
-    const post = {
-      teks: teks,
-      gambar: gambar || "",
-      tarikh: new Date().toLocaleString("ms-MY")
-    };
-
-    try {
-      let senarai = JSON.parse(localStorage.getItem(kunciPost()) || "[]");
-
-      senarai.unshift(post);
-      localStorage.setItem(kunciPost(), JSON.stringify(senarai));
-
-      document.getElementById("postText").value = "";
-      document.getElementById("postImage").value = "";
-
-      paparPost();
-      alert("Post berjaya dikongsi!");
-    } catch (error) {
-      alert("Simpanan penuh. Cuba gambar lebih kecil.");
-    }
-  }
-
-  if (fail) {
-    const pembaca = new FileReader();
-    pembaca.onload = e => simpan(e.target.result);
-    pembaca.readAsDataURL(fail);
-  } else {
-    simpan("");
-  }
-}
-
-function paparPost() {
-  if (!auth.currentUser) return;
-
-  const senarai = JSON.parse(localStorage.getItem(kunciPost()) || "[]");
-  const ruang = document.getElementById("postList");
-  ruang.innerHTML = "";
-
-  senarai.forEach(post => {
-    const kad = document.createElement("div");
-    kad.style.cssText =
-      "background:rgba(255,255,255,.15);padding:15px;margin:15px 0;border-radius:15px;text-align:left;";
-
-    const teks = document.createElement("p");
-    teks.textContent = post.teks;
-    kad.appendChild(teks);
-
-    if (post.gambar) {
-      const gambar = document.createElement("img");
-      gambar.src = post.gambar;
-      gambar.style.cssText = "width:100%;border-radius:12px;";
-      kad.appendChild(gambar);
-    }
-
-    const tarikh = document.createElement("small");
-    tarikh.textContent = post.tarikh;
-    kad.appendChild(tarikh);
-
-    ruang.appendChild(kad);
-  });
-}
-
-// RAKAN - DEMO LOCAL
-function cariRakan() {
-  if (!auth.currentUser) return;
-
-  const email = document.getElementById("friendEmail")
-    .value.trim().toLowerCase();
-
-  const hasil = document.getElementById("friendResult");
-  hasil.innerHTML = "";
-
-  if (!email) {
-    alert("Masukkan e-mel rakan.");
-    return;
-  }
-
-  if (email === auth.currentUser.email.toLowerCase()) {
-    alert("Itu e-mel akaun anda sendiri.");
-    return;
-  }
-
-  const pengguna = JSON.parse(localStorage.getItem("mychatPengguna") || "[]");
-  const jumpa = pengguna.find(p => p.email === email);
-
-  if (!jumpa) {
-    hasil.textContent = "Pengguna tidak dijumpai dalam direktori demo ini.";
-    return;
-  }
-
-  const butang = document.createElement("button");
-  butang.textContent = "TAMBAH RAKAN";
-  butang.onclick = function() {
-    tambahRakan(jumpa);
-  };
-
-  hasil.textContent = "Pengguna dijumpai: " + jumpa.email;
-  hasil.appendChild(butang);
-}
-
-function tambahRakan(pengguna) {
-  let senarai = JSON.parse(localStorage.getItem(kunciRakan()) || "[]");
-
-  if (senarai.some(r => r.uid === pengguna.uid)) {
-    alert("Pengguna ini sudah menjadi rakan.");
-    return;
-  }
-
-  senarai.push(pengguna);
-  localStorage.setItem(kunciRakan(), JSON.stringify(senarai));
-
-  paparRakan();
-  alert("Rakan berjaya ditambah!");
-}
-
-function paparRakan() {
-  if (!auth.currentUser) return;
-
-  const senarai = JSON.parse(localStorage.getItem(kunciRakan()) || "[]");
-  const ruang = document.getElementById("friendList");
-  ruang.innerHTML = "";
-
-  if (senarai.length === 0) {
-    ruang.textContent = "Belum ada rakan.";
-    return;
-  }
-
-  senarai.forEach(rakan => {
-    const item = document.createElement("p");
-    item.textContent = "👤 " + rakan.email;
-    ruang.appendChild(item);
-  });
-}
-
-// LOG KELUAR
-function logKeluar() {
-  auth.signOut()
-    .then(() => {
-      document.getElementById("homeScreen").style.display = "none";
-      document.querySelector(".login-screen").style.display = "flex";
-      alert("Anda telah log keluar.");
-    })
-    .catch(error => alert(error.message));
-}
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='mychat3',V=['home','friends','chat','notif','premium','settings','help','radio'];
+const seed=()=>({theme:'',premium:0,follow:{},friends:{},saved:{},
+ posts:[{id:1,name:'Siti Nur Aisyah',av:'🧕',ver:1,when:'5 minit lalu',msg:'Selamat datang ke MyChat!\nTempat kita berkongsi cerita dan berkenalan 😊 #MyChat',media:'lake',likes:128,dis:0,shares:12,comments:[{n:'Azman',t:'Cantiknya tempat ni!'}]},
+ {id:2,name:'Shahril Izwan',av:'😎',when:'10 minit lalu',msg:'Jom berkawan di MyChat 👍 #KawanBaru',media:'city',likes:34,dis:0,shares:3,comments:[]}],
+ notifs:[{t:'Siti Nur Aisyah menyukai hantaran anda',r:0},{t:'Azman mula mengikuti anda',r:0},{t:'Selamat datang ke MyChat!',r:1}],
+ chats:{'Azman':{av:'😎',u:2,msgs:[{f:0,t:'Hai! Jom lepak?'},{f:0,t:'Dah cuba MyChat baru?'}]},'Nur Farah':{av:'🧕',u:1,msgs:[{f:0,t:'Terima kasih sebab follow 😊'}]},'Zul Hakim':{av:'🕶️',u:0,msgs:[]},'Mia_Cantik':{av:'🧕',u:0,msgs:[]},'Dinie88':{av:'😎',u:0,msgs:[]}}});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=S||seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,posts:S.posts.map(p=>({...p,media:typeof p.media==='object'?null:p.media}))}))}catch(e){}};
+let view='home',q='',chat=null,menuId=null,cmtId=null,nid=100;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+const main=$('main'),comp=$('.composer');$$('article.post',main).forEach(a=>a.remove());
+const feed=document.createElement('div');feed.style.cssText='display:flex;flex-direction:column;gap:16px';const panel=feed.cloneNode();main.append(feed,panel);
+const scene={lake:'<div class="scene" role="img" aria-label="Rumah kayu di tepi tasik"><div class="mtn"></div><div class="house"></div><div class="flowers"></div></div>',
+ city:'<div class="scene s2" role="img" aria-label="Bandar waktu senja"><div class="skyline"><i style="height:50px"></i><i style="height:90px"></i><i style="height:95px"></i><i style="height:60px"></i></div></div>'};
+const media=m=>!m?'':typeof m==='string'?scene[m]:m.t==='v'?`<div class="scene"><video src="${m.src}" controls></video></div>`:`<div class="scene"><img src="${m.src}" alt="Foto"></div>`;
+function postHTML(p){return `<article class="glass post" data-id="${p.id}"><header><div class="avatar sm">${p.av}</div><div><div class="who">${esc(p.name)}${p.ver?' <span style="color:#2f7bff">✔</span>':''}</div><div class="when">${p.when} • 🌐</div></div><button class="more" data-a="more" aria-label="Pilihan">•••</button></header>
+${menuId===p.id?`<div class="glass menu"><button data-a="save">${S.saved[p.id]?'🔖 Buang simpanan':'🔖 Simpan'}</button><button data-a="copy">🔗 Salin pautan</button>${p.mine?'<button data-a="del">🗑️ Padam</button>':''}</div>`:''}
+<p class="msg">${esc(p.msg).replace(/\n/g,'<br>')}</p>${media(p.media)}
+<div class="stats">👍❤️ <b>${p.likes}</b><span class="r">${p.comments.length} Komen · ${p.shares} Kongsi ↗</span></div>
+${cmtId===p.id?`<div class="cm">${p.comments.map(c=>`<p><b>${esc(c.n)}</b> ${esc(c.t)}</p>`).join('')}<div class="send"><input class="cin" placeholder="Tulis komen..."><button class="btn" data-a="cadd">Hantar</button></div></div>`:''}
+<div class="react"><button data-a="like" class="${p.l?'on':''}">👍 Suka</button><button data-a="dis" class="${p.d?'on':''}">👎 Tak Suka</button><button data-a="cm">💬 Komen</button><button data-a="share">↗ Kongsi</button></div></article>`}
+function drawFeed(){const k=q.toLowerCase(),l=S.posts.filter(p=>!k||(p.msg+p.name).toLowerCase().includes(k));
+feed.innerHTML=(k?`<div class="glass dot">Hasil carian: <b>${esc(q)}</b> <button class="lnk" data-a="clr">Kosongkan</button></div>`:'')+(l.length?l.map(postHTML).join(''):'<div class="glass empty">Tiada hantaran dijumpai. Cuba kata kunci lain.</div>')}
+const unreadChat=()=>Object.values(S.chats).reduce((a,c)=>a+c.u,0),unreadN=()=>S.notifs.filter(n=>!n.r).length;
+function badges(){const b=$$('nav.side .b'),c=unreadChat(),n=unreadN();b[0].textContent=c;b[0].hidden=!c;b[1].textContent=n;b[1].hidden=!n;const h=$('header .badge');h.textContent=n;h.hidden=!n;$('.premium .btn').textContent=S.premium?'Premium Aktif ✓':'Upgrade Sekarang ›'}
+function panelHTML(){
+if(view==='radio'){const R=[['Sinar FM','96.7 FM (KL)','https://www.google.com/search?q=Sinar+FM+dengar+radio+live'],['Suria FM','105.3 FM (KL)','https://streema.com/radios/Suria_FM'],['Era FM','103.3 FM (KL)','https://streema.com/radios/Era_FM'],['Hot FM','97.6 FM (KL)','https://www.google.com/search?q=Hot+FM+dengar+radio+live'],['Klasik FM','Klasik Nasional (RTM)','https://www.google.com/search?q=Klasik+Nasional+FM+dengar+radio+live']];S.fav=S.fav||{};return `<div class="glass pn"><h3>📻 Radio</h3><p style="margin-bottom:8px">Pilih stesen kegemaran anda.</p>${R.map(r=>`<div class="li"><div class="avatar sm">📻</div><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><button class="btn alt" data-a="fav" data-n="${r[0]}" aria-label="Kegemaran">${S.fav[r[0]]?'❤️':'🤍'}</button><a class="btn" style="text-decoration:none" href="${r[2]}" target="_blank" rel="noopener">▶ Dengar</a></div>`).join('')}<p class="empty">Audio dimainkan di laman penstriman stesen (dibuka dalam tab baharu).</p></div>`}
+if(view==='friends')return `<div class="glass pn"><h3>👥 Kawan</h3>${Object.keys(S.chats).map(n=>`<div class="li"><div class="avatar sm">${S.chats[n].av}</div><div class="grow"><b>${n}</b></div><button class="btn alt" data-a="msg" data-n="${n}">Mesej</button><button class="btn" data-a="fr" data-n="${n}">${S.friends[n]?'Kawan ✓':'Tambah'}</button></div>`).join('')}</div>`;
+if(view==='chat'&&chat){const c=S.chats[chat];return `<div class="glass pn"><button class="lnk" data-a="back">‹ Semua chat</button><h3>${c.av} ${chat}</h3><div class="msgs">${c.msgs.length?c.msgs.map(m=>`<div class="bub ${m.f?'me':''}">${esc(m.t)}</div>`).join(''):'<div class="empty">Mulakan perbualan 👋</div>'}</div><div class="send"><input id="ci" placeholder="Tulis mesej..."><button class="btn" data-a="send">Hantar</button></div></div>`}
+if(view==='chat')return `<div class="glass pn"><h3>💬 Chat</h3>${Object.keys(S.chats).map(n=>{const c=S.chats[n],m=c.msgs[c.msgs.length-1];return `<div class="li" data-a="msg" data-n="${n}" style="cursor:pointer"><div class="avatar sm">${c.av}</div><div class="grow"><b>${n}</b><small>${m?esc(m.t):'Belum ada mesej'}</small></div>${c.u?`<span class="unread">${c.u}</span>`:''}</div>`}).join('')}</div>`;
+if(view==='notif')return `<div class="glass pn"><h3>🔔 Notifikasi</h3><button class="lnk" data-a="readall">Tandakan semua dibaca</button>${S.notifs.map(n=>`<div class="dot ${n.r?'':'n'}">${esc(n.t)}</div>`).join('')||'<div class="empty">Tiada notifikasi.</div>'}</div>`;
+if(view==='premium')return `<div class="glass pn" style="text-align:center"><div style="font-size:64px">💎</div><h3>MyChat Premium</h3><p>Lencana premium, tema eksklusif dan storan lebih besar.</p><p style="margin:14px 0"><b>RM9.90</b> / bulan</p><button class="btn" data-a="prem">${S.premium?'Batalkan langganan':'Upgrade Sekarang'}</button><p class="empty">${S.premium?'Premium aktif ✓ (demo)':'Ini hanya demo, tiada bayaran sebenar.'}</p></div>`;
+if(view==='settings')return `<div class="glass pn"><h3>⚙️ Tetapan</h3><p style="margin-bottom:10px">Tema paparan</p><div class="send"><button class="btn ${S.theme===''?'':'alt'}" data-a="th" data-v="">Auto</button><button class="btn ${S.theme==='light'?'':'alt'}" data-a="th" data-v="light">Cerah</button><button class="btn ${S.theme==='dark'?'':'alt'}" data-a="th" data-v="dark">Gelap</button></div><p style="margin:18px 0 10px">Data</p><button class="btn alt" data-a="reset">Set semula semua data</button></div>`;
+if(view==='help')return `<div class="glass pn"><h3>❓ Bantuan</h3><details><summary>Bagaimana nak buat hantaran?</summary><p>Tulis di kotak atas, kemudian tekan Enter atau Kata-kata.</p></details><details><summary>Bagaimana nak hantar foto?</summary><p>Tekan Foto, pilih gambar, dan ia terus dikongsi.</p></details><details><summary>Di mana data disimpan?</summary><p>Teks hantaran disimpan dalam pelayar anda sahaja.</p></details></div>`;
+if(view==='profile'){const m=S.posts.filter(p=>p.mine).length;return `<div class="glass pn" style="text-align:center"><div class="avatar" style="margin:0 auto 10px">😎</div><h3>Saya ${S.premium?'⭐':''}</h3><p>${m} hantaran · ${Object.keys(S.friends).length} kawan · ${Object.keys(S.follow).length} diikuti</p></div>`}
+if(view==='out')return `<div class="glass pn" style="text-align:center"><h3>Anda telah keluar</h3><p style="margin-bottom:14px">Jumpa lagi di MyChat!</p><button class="btn" data-a="login">Log masuk semula</button></div>`;return ''}
+function draw(){const h=view==='home';$$('nav.side a').forEach((a,i)=>a.classList.toggle('on',V[i]===view));
+$$('.bottom a').forEach((a,i)=>a.classList.toggle('on',['home','friends','chat','profile'][i]===view));
+comp.style.display=feed.style.display=h?'':'none';panel.style.display=h?'none':'';badges();h?drawFeed():panel.innerHTML=panelHTML();save()}
+const go=v=>{view=v;chat=null;document.body.classList.remove('menu-open');draw();scrollTo(0,0)};
+$$('nav.side a').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(V[i])}));
+$$('.bottom a').forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();go(['home','friends','chat','profile'][i])}));
+$('.logout').onclick=()=>go('out');$('.premium .btn').onclick=()=>go('premium');
+$('header .icon-btn').onclick=()=>go('notif');$$('header .icon-btn')[1].onclick=()=>document.body.classList.toggle('menu-open');
+$('.bottom .plus').onclick=()=>{go('home');$('#cmp').focus()};
+$('.search input').oninput=e=>{q=e.target.value;if(view!=='home')go('home');else draw()};
+$$('.user').forEach(u=>{const n=$('b',u).textContent.replace(/ 🔥/,'').trim();u.dataset.n=n;u.classList.toggle('f',!!S.follow[n]);u.onclick=()=>{S.follow[n]=!S.follow[n];if(!S.follow[n])delete S.follow[n];u.classList.toggle('f',!!S.follow[n]);toast(S.follow[n]?'Anda mengikuti '+n:'Berhenti mengikuti '+n);save()}});
+$$('.trend').forEach(t=>t.onclick=()=>{q=$('b',t).textContent;$('.search input').value=q;go('home')});
+function publish(media){const t=$('#cmp').value.trim();if(!t&&!media){$('#cmp').focus();return toast('Tulis sesuatu dahulu')}
+S.posts.unshift({id:++nid+Date.now(),name:'Saya',av:'😎',when:'Baru sahaja',msg:t,media:media||null,likes:0,dis:0,shares:0,comments:[],mine:1});$('#cmp').value='';q='';$('.search input').value='';go('home');toast('Hantaran dikongsi!')}
+const acts=$$('.actions button'),pick=(acc,t)=>{const i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=()=>{const f=i.files[0];if(f)publish({t,src:URL.createObjectURL(f)})};i.click()};
+acts[0].onclick=()=>pick('image/*','i');acts[1].onclick=()=>pick('video/*','v');acts[2].onclick=()=>publish();
+const em=['😊','😂','😍','👍','🔥','🎉'];let ei=0;$('.smile').style.cursor='pointer';$('.smile').onclick=()=>{$('#cmp').value+=em[ei++%em.length];$('#cmp').focus()};
+feed.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const pe=b.closest('.post'),p=pe&&S.posts.find(x=>x.id==pe.dataset.id),a=b.dataset.a;
+if(a==='clr'){q='';$('.search input').value=''}
+if(a==='more')menuId=menuId===p.id?null:p.id;
+if(a==='save'){S.saved[p.id]=!S.saved[p.id];menuId=null;toast(S.saved[p.id]?'Disimpan':'Simpanan dibuang')}
+if(a==='copy'){try{navigator.clipboard.writeText(location.href)}catch(x){}menuId=null;toast('Pautan disalin')}
+if(a==='del'){S.posts=S.posts.filter(x=>x!==p);menuId=null;toast('Hantaran dipadam')}
+if(a==='like'){p.l=!p.l;p.likes+=p.l?1:-1;if(p.l&&p.d){p.d=0;p.dis--}}
+if(a==='dis'){p.d=!p.d;p.dis+=p.d?1:-1;if(p.d&&p.l){p.l=0;p.likes--}}
+if(a==='cm')cmtId=cmtId===p.id?null:p.id;
+if(a==='share'){p.shares++;try{navigator.clipboard.writeText(location.href)}catch(x){}toast('Dikongsi & pautan disalin')}
+if(a==='cadd'){const i=$('.cin',pe),t=i.value.trim();if(!t)return;p.comments.push({n:'Saya',t});}
+draw();if(a==='cadd'||a==='cm'){const i=$('.cin',$(`[data-id="${p.id}"]`));i&&i.focus()}});
+const replies=['Betul tu! 😄','Haha okay, nanti kita jumpa.','Menarik! Cerita lagi.','Setuju 👍','Boleh je, bila?'];
+function send(){const i=$('#ci'),t=i.value.trim();if(!t)return;const n=chat;S.chats[n].msgs.push({f:1,t});draw();$('#ci').focus();
+setTimeout(()=>{S.chats[n].msgs.push({f:0,t:replies[Math.random()*replies.length|0]});if(view==='chat'&&chat===n){draw();$('#ci')&&$('#ci').focus()}else{S.chats[n].u++;draw();toast('Mesej baru daripada '+n)}},1000)}
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,n=b.dataset.n;
+if(a==='msg'){view='chat';chat=n;S.chats[n].u=0}
+if(a==='back')chat=null;if(a==='send')return send();
+if(a==='fr'){S.friends[n]?delete S.friends[n]:S.friends[n]=1;toast(S.friends[n]?n+' kini kawan anda':'Dibuang daripada kawan')}
+if(a==='fav'){S.fav=S.fav||{};S.fav[n]?delete S.fav[n]:S.fav[n]=1;toast(S.fav[n]?n+' ditambah ke kegemaran':'Dibuang daripada kegemaran')}
+if(a==='readall')S.notifs.forEach(x=>x.r=1);
+if(a==='prem'){S.premium=S.premium?0:1;toast(S.premium?'Premium diaktifkan!':'Langganan dibatalkan')}
+if(a==='th'){S.theme=b.dataset.v;document.documentElement.dataset.theme=S.theme}
+if(a==='reset'){try{localStorage.removeItem(KEY)}catch(x){}S=seed();document.documentElement.dataset.theme='';toast('Data disetkan semula')}
+if(a==='login'){view='home'}
+draw()});
+addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.id==='cmp')publish();else if(t.id==='ci')send();else if(t.classList.contains('cin'))$('[data-a=cadd]',t.closest('.post')).click()});
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+draw();
+})();
 </script>
-
 </body>
 </html>
