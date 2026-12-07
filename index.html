@@ -249,7 +249,7 @@ feed.innerHTML=(k?`<div class="glass dot">Hasil carian: <b>${esc(q)}</b> <button
 const unreadChat=()=>Object.values(S.chats).reduce((a,c)=>a+c.u,0),unreadN=()=>S.notifs.filter(n=>!n.r).length;
 function badges(){const b=$$('nav.side .b'),c=unreadChat(),n=unreadN();b[0].textContent=c;b[0].hidden=!c;b[1].textContent=n;b[1].hidden=!n;const h=$('header .badge');h.textContent=n;h.hidden=!n;$('.premium .btn').textContent=S.premium?'Premium Aktif ✓':'Upgrade Sekarang ›'}
 function panelHTML(){
-if(view==='radio'){const R=[['Sinar FM','96.7 FM (KL)','https://www.google.com/search?q=Sinar+FM+dengar+radio+live'],['Suria FM','105.3 FM (KL)','https://streema.com/radios/Suria_FM'],['Era FM','103.3 FM (KL)','https://streema.com/radios/Era_FM'],['Hot FM','97.6 FM (KL)','https://www.google.com/search?q=Hot+FM+dengar+radio+live'],['Klasik FM','Klasik Nasional (RTM)','https://www.google.com/search?q=Klasik+Nasional+FM+dengar+radio+live']];S.fav=S.fav||{};return `<div class="glass pn"><h3>📻 Radio</h3><p style="margin-bottom:8px">Pilih stesen kegemaran anda.</p>${R.map(r=>`<div class="li"><div class="avatar sm">📻</div><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><button class="btn alt" data-a="fav" data-n="${r[0]}" aria-label="Kegemaran">${S.fav[r[0]]?'❤️':'🤍'}</button><a class="btn" style="text-decoration:none" href="${r[2]}" target="_blank" rel="noopener">▶ Dengar</a></div>`).join('')}<p class="empty">Audio dimainkan di laman penstriman stesen (dibuka dalam tab baharu).</p></div>`}
+if(view==='radio'){const R=[['Sinar FM','96.7 FM (KL)','https://www.google.com/search?q=Sinar+FM+dengar+radio+live'],['Suria FM','105.3 FM (KL)','https://streema.com/radios/Suria_FM'],['Era FM','103.3 FM (KL)','https://streema.com/radios/Era_FM'],['Hot FM','97.6 FM (KL)','https://www.google.com/search?q=Hot+FM+dengar+radio+live'],['Klasik FM','Klasik Nasional (RTM)','https://www.google.com/search?q=Klasik+Nasional+FM+dengar+radio+live']];S.fav=S.fav||{};return `<div class="glass pn"><h3>📻 Radio</h3><p style="margin-bottom:8px">Pilih stesen kegemaran anda.</p>${R.map(r=>`<div class="li"><div class="avatar sm">📻</div><div class="grow"><b>${r[0]}</b><small>${r[1]}</small></div><button class="btn alt" data-a="fav" data-n="${r[0]}" aria-label="Kegemaran">${S.fav[r[0]]?'❤️':'🤍'}</button><a class="btn" style="text-decoration:none" href="${r[2]}" target="_blank" rel="noopener">▶ Dengar</a></div>`).join('')}<p class="empty">Tekan ▶ Main untuk dengar terus dalam halaman ini.</p></div>`}
 if(view==='friends')return `<div class="glass pn"><h3>👥 Kawan</h3>${Object.keys(S.chats).map(n=>`<div class="li"><div class="avatar sm">${S.chats[n].av}</div><div class="grow"><b>${n}</b></div><button class="btn alt" data-a="msg" data-n="${n}">Mesej</button><button class="btn" data-a="fr" data-n="${n}">${S.friends[n]?'Kawan ✓':'Tambah'}</button></div>`).join('')}</div>`;
 if(view==='chat'&&chat){const c=S.chats[chat];return `<div class="glass pn"><button class="lnk" data-a="back">‹ Semua chat</button><h3>${c.av} ${chat}</h3><div class="msgs">${c.msgs.length?c.msgs.map(m=>`<div class="bub ${m.f?'me':''}">${esc(m.t)}</div>`).join(''):'<div class="empty">Mulakan perbualan 👋</div>'}</div><div class="send"><input id="ci" placeholder="Tulis mesej..."><button class="btn" data-a="send">Hantar</button></div></div>`}
 if(view==='chat')return `<div class="glass pn"><h3>💬 Chat</h3>${Object.keys(S.chats).map(n=>{const c=S.chats[n],m=c.msgs[c.msgs.length-1];return `<div class="li" data-a="msg" data-n="${n}" style="cursor:pointer"><div class="avatar sm">${c.av}</div><div class="grow"><b>${n}</b><small>${m?esc(m.t):'Belum ada mesej'}</small></div>${c.u?`<span class="unread">${c.u}</span>`:''}</div>`}).join('')}</div>`;
@@ -305,6 +305,47 @@ draw()});
 addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.id==='cmp')publish();else if(t.id==='ci')send();else if(t.classList.contains('cin'))$('[data-a=cadd]',t.closest('.post')).click()});
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 draw();
+})();
+</script>
+<audio id="rp" hidden></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.8/hls.min.js"></script>
+<script>
+(()=>{
+const au=document.getElementById('rp'),main=document.querySelector('main');
+const M={'Sinar FM':['sinar',/\bsinar\b/i],'Suria FM':['suria',/\bsuria\b/i],'Era FM':['era',/\bera\b/i],'Hot FM':['hot',/\bhot\b/i],'Klasik FM':['klasik',/klasik/i]};
+const SV=['all','de1','nl1','at1'],KEY='mychat_streams';
+let cur=null,busy=false,hls=null;
+const own=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const setOwn=(n,u)=>{const o=own();o[n]=u;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const say=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),2200)};
+function upd(){document.querySelectorAll('.pn .li').forEach(li=>{const b=li.querySelector('b'),a=li.querySelector('a.btn');if(!b||!a||!M[b.textContent])return;const t=cur===b.textContent&&!au.paused?'⏸ Henti':'▶ Main';if(a.textContent!==t)a.textContent=t})}
+const wait=ms=>new Promise((_,no)=>setTimeout(no,ms));
+async function tryPlay(u){
+ if(hls){hls.destroy();hls=null}
+ if(/\.m3u8(\?|$)/i.test(u)&&!au.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){
+  hls=new Hls();hls.loadSource(u);hls.attachMedia(au);
+  await Promise.race([new Promise((ok,no)=>{hls.on(Hls.Events.ERROR,(e,d)=>d.fatal&&no());au.onplaying=ok;au.play().catch(()=>{})}),wait(9000)]);
+ }else{au.src=u;await Promise.race([au.play(),wait(9000)])}
+}
+async function find(n){
+ let list=[];
+ for(const s of SV){try{const r=await fetch('https://'+s+'.api.radio-browser.info/json/stations/search?name='+M[n][0]+'&hidebroken=true&order=clickcount&reverse=true&limit=40');if(!r.ok)continue;list=await r.json();break}catch(e){}}
+ list=list.filter(x=>M[n][1].test(x.name)&&(x.countrycode==='MY'||/malay/i.test(x.country||'')));
+ return [...new Set(list.map(x=>x.url_resolved||x.url).filter(u=>u&&u.startsWith('https://')))];
+}
+async function play(n){
+ if(busy)return;
+ if(cur===n&&!au.paused){au.pause();cur=null;upd();return}
+ busy=true;say('Mencari strim '+n+'…');
+ const o=own()[n],urls=[...(o?[o]:[]),...await find(n)];
+ for(const u of urls){try{await tryPlay(u);cur=n;busy=false;upd();say('Memainkan '+n);return}catch(e){au.pause()}}
+ busy=false;upd();
+ const u=prompt('Strim '+n+' tidak dijumpai.\nTampal pautan strim (https://...) untuk '+n+':');
+ if(u&&u.startsWith('https://')){setOwn(n,u.trim());play(n)}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('.pn .li a.btn');if(!a)return;const b=a.closest('.li').querySelector('b');if(!b||!M[b.textContent])return;e.preventDefault();play(b.textContent)},true);
+au.addEventListener('pause',upd);au.addEventListener('playing',upd);
+new MutationObserver(upd).observe(main,{childList:true,subtree:true});
 })();
 </script>
 </body>
