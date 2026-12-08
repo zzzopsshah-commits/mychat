@@ -126,10 +126,12 @@ aside.right{grid-area:right;display:flex;flex-direction:column;gap:16px}
 summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px solid var(--edge)}.empty{padding:26px;text-align:center;color:var(--text2)}
 @media (max-width:1000px){body.menu-open aside.left{display:flex!important;position:fixed;top:calc(78px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:9;max-height:75vh;overflow:auto}}
 
-.logo-img{height:96px;width:auto;flex:none;margin:-10px 0}
-@media (max-width:560px){.logo-img{height:72px}}
+.logo-img{height:84px;width:auto;flex:none}
+@media (max-width:560px){.logo-img{height:64px}}
 /* ===== SKRIN LOG MASUK (semua dalam #auth supaya tak ganggu app) ===== */
 #auth{--abg:url(bg.jpg);position:fixed;inset:0;z-index:1000;overflow:hidden;color:#fff;background:#16a9d6 var(--abg) center/cover;text-shadow:none}
+#auth::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1f8fe8 0%,#5cc3f5 35%,#18c6d8 55%,#79e3e0 85%,#f6e2b8 100%)}
+#auth #aWin{position:absolute;overflow:hidden}
 #auth #aStage{position:absolute;left:0;top:0;width:1290px;height:1219px;transform-origin:0 0;background:var(--abg) 0 0/1290px 1219px}
 #auth #aStage>*{position:absolute}
 #auth .ac{transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 6px rgba(0,50,110,.55)}
@@ -148,6 +150,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px sol
 #auth .abtn:focus-visible,#auth .afield:focus-within,#auth .alk:focus-visible,#auth .aeye:focus-visible{outline:4px solid #fff200;outline-offset:3px}
 #auth .aln{height:2px;background:rgba(255,255,255,.8)}
 #auth .ahide{display:none!important}
+#auth #aForm>*{position:absolute}
 #auth #aMsg{color:#fff;font-size:24px;font-weight:600;background:rgba(160,20,40,.55);padding:6px 18px;border-radius:20px}
 #auth #aMsg.ok{background:rgba(20,130,40,.6)}
 #auth #aBack{left:700px;top:228px;font-size:26px}
@@ -157,6 +160,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px sol
 
 <!-- ===== SKRIN LOG MASUK ===== -->
 <div id="auth">
+<div id="aWin">
 <div id="aStage">
 <div class="ac al" style="left:370px;top:552px;font-size:68px;font-weight:700">Hello! 👋</div>
 <div class="ac al" style="left:370px;top:640px;font-size:28px;line-height:36px">Selamat datang ke MyChat<br>Log masuk untuk meneruskan</div>
@@ -175,6 +179,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}details{border-top:1px sol
 <button class="abtn sm" id="aGoogle" style="left:717px;top:925px;width:473px;height:75px"><svg width="50" height="50" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.6 5.9c4.4-4.1 6.9-10.2 6.9-17.6z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.4 0 20.1 0 24s1 7.6 2.6 10.8z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2.1 1.4-4.8 2.3-7.7 2.3-6.3 0-11.7-4.1-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>SIGN IN WITH GOOGLE</button>
 <div class="ac" id="aAlt" style="left:953px;top:1022px;font-size:27px">Belum ada akaun? <button class="alk ay" id="aToggle" style="font-size:27px">Daftar sekarang</button></div>
 <div class="ac ahide" id="aMsg" style="left:953px;top:1058px"></div>
+</div>
 </div>
 </div>
 
@@ -429,13 +434,11 @@ function render(){
  say("");fit();
 }
 function fit(){
- const vw=innerWidth,vh=innerHeight;let s,tx,ty;
- if(vw>=1000){s=Math.min(vw/1290,vh/1219);tx=(vw-1290*s)/2;ty=(vh-1219*s)/2}
- else{s=Math.min(vw/580,vh/960);const cx=view==="welcome"?351:950;tx=vw/2-cx*s;ty=vh/2-651*s}
+ const vw=innerWidth,vh=innerHeight,w=$("aWin").style,cx=view==="welcome"?351:950;let s,tx,ty;
+ if(vw<700){s=Math.max(vw/580,vh/1219);w.cssText="left:0;top:0;width:100%;height:100%";tx=vw/2-cx*s;ty=vh/2-651*s}
+ else{s=Math.min(vw/580,vh/960);const W=580*s,H=960*s;w.cssText=`left:${(vw-W)/2}px;top:${(vh-H)/2}px;width:${W}px;height:${H}px;border-radius:${28*s}px;box-shadow:0 20px 60px rgba(0,40,100,.45)`;tx=-(cx-290)*s;ty=-171*s}
  $("aStage").style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
- const narrow=vw<1000;
- auth.querySelectorAll(".al").forEach(e=>e.classList.toggle("ahide",narrow&&view!=="welcome"));
- $("aBack").style.display=narrow&&view==="form"?"":"none";
+ auth.querySelectorAll(".al").forEach(e=>e.classList.toggle("ahide",view!=="welcome"));
 }
 function showAuth(){try{localStorage.removeItem(SES)}catch(e){}view="welcome";mode="login";$("aPass").value="";auth.style.display="";document.body.style.overflow="hidden";render()}
 function enter(u){try{localStorage.setItem(SES,u.email)}catch(e){}auth.style.display="none";document.body.style.overflow="";const h=document.querySelector("nav.side a");if(h)h.click();scrollTo(0,0)}
